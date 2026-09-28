@@ -27,6 +27,37 @@
     body.pause-motion .slide *,body.pause-motion .slide *::before,body.pause-motion .slide *::after{animation-play-state:paused!important}body.pause-motion .reveal{opacity:1!important;transform:none!important}body.pause-motion .slide{transition:none!important}@media(prefers-reduced-motion:reduce){.slide,.slide::after,.slide *,.slide *::before,.slide *::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
     @keyframes rise{to{opacity:1;transform:translateY(0)}}@keyframes orb{to{transform:rotate(360deg)}}@keyframes beam{50%{opacity:.22;transform:rotate(-25deg) translateX(40px)}}@keyframes packet{0%{left:48px;opacity:0}6%{opacity:1}92%{opacity:1}100%{left:calc(100% - 48px);opacity:0}}@keyframes rowon{to{opacity:1}}@keyframes chev{50%{transform:translateX(9px);opacity:.55}}@keyframes stream{0%{opacity:0;transform:translateX(-60px)}55%{opacity:1}100%{opacity:0;transform:translateX(90px)}}@keyframes growH{to{height:350px}}@keyframes growW{to{width:100%}}@keyframes pulse{50%{filter:brightness(1.55);box-shadow:inset 4px 0 0 var(--amber),0 0 25px rgba(255,207,138,.15)}}@keyframes archPacket{to{left:100%}}
   </style>
+<style id="cue-styles">
+/* Narration cues control visibility; decorative motion runs only for revealed content. */
+.slide .reveal{opacity:1;transform:none;animation:none!important}
+.slide [data-cue]{opacity:0!important;visibility:hidden!important;transform:translateY(18px);transition:opacity .45s ease,transform .55s ease,visibility 0s .45s;pointer-events:none}
+.slide [data-cue].cue-visible{opacity:1!important;visibility:visible!important;transform:none;transition-delay:0s;pointer-events:auto}
+.slide [data-cue]:not(.cue-visible),.slide [data-cue]:not(.cue-visible)::before,.slide [data-cue]:not(.cue-visible)::after,.slide [data-cue]:not(.cue-visible) *,.slide [data-cue]:not(.cue-visible) *::before,.slide [data-cue]:not(.cue-visible) *::after{animation-play-state:paused!important}
+.slide:not(.active) *,.slide:not(.active)::after,.slide:not(.active) *::before,.slide:not(.active) *::after{animation-play-state:paused!important}
+body.pause-motion .slide::after{animation-play-state:paused!important}
+body.pause-motion .slide [data-cue]:not(.cue-visible){opacity:0!important;visibility:hidden!important}
+body.pause-motion .slide [data-cue]{transition:none!important}
+.flow::before{left:calc(100% / 12);right:auto;width:calc(100% * 5 / 6 * var(--flow-progress,0));transition:width .7s ease}
+.flow::after{animation:none!important;left:calc(100% / 12 + 100% * 5 / 6 * var(--flow-progress,0) - 4px);transition:left .7s ease}
+.timeline::before{left:12px;right:auto;width:calc(100% - (100% - 96px) / 5)}
+.active .timeline::after{animation:none;left:12px;width:calc((100% - (100% - 96px) / 5)*var(--timeline-progress,0));transition:width .7s ease}
+#nav{right:55px;gap:10px}#nav .hint{font-size:15px;min-width:175px;text-align:right}#nav button.notes-launch{font-size:15px;width:auto;padding:0 14px;border-radius:22px}
+#motion-state{font-size:14px;max-width:850px}
+#speaker-panel{position:fixed;z-index:100;right:18px;top:18px;bottom:18px;width:min(470px,calc(100vw - 36px));padding:28px;background:#0b2231;border:1px solid #467a82;border-radius:12px;overflow:auto;box-shadow:0 20px 80px #000b;color:#eaf4f4}
+#speaker-panel[hidden]{display:none}
+#speaker-panel .speaker-top{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px;color:#a3bdc3}
+#speaker-panel h2{font-size:26px;line-height:1.35;margin:25px 0 8px}
+#speaker-panel h3{font-size:19px;color:#69ecd7;margin:24px 0 12px}
+#speaker-panel p{font-size:21px;line-height:1.85;word-break:keep-all;margin:12px 0}
+#speaker-panel .speaker-meta,#speaker-panel .speaker-next,#speaker-panel .speaker-help{font-size:15px;line-height:1.6;color:#a3bdc3}
+#speaker-panel .speaker-actions{display:flex;gap:10px;margin:25px 0;flex-wrap:wrap}
+#speaker-panel button,#speaker-panel select{background:#123747;color:#eaf4f4;border:1px solid #467a82;border-radius:6px;padding:10px 13px;cursor:pointer;font-size:15px}
+#speaker-panel select{width:100%;margin-top:20px}
+#speaker-panel details{border-top:1px solid #365963;padding-top:18px;margin-top:20px;font-size:17px}
+#speaker-panel details p{font-size:17px}#speaker-panel summary{cursor:pointer;color:#d5ed82}
+body.presenter-mode{overflow:auto}body.presenter-mode #deck{display:none}body.presenter-mode #speaker-panel{position:relative;inset:auto;width:min(920px,calc(100% - 40px));margin:20px auto;min-height:calc(100vh - 40px);box-shadow:none}body.presenter-mode #speaker-panel p{font-size:26px}body.presenter-mode #speaker-panel .speaker-meta,body.presenter-mode #speaker-panel .speaker-next,body.presenter-mode #speaker-panel .speaker-help{font-size:17px}body.presenter-mode #speaker-panel details p{font-size:20px}body.presenter-mode #close-notes,body.presenter-mode #popout-notes{display:none}
+@media(prefers-reduced-motion:reduce){.slide [data-cue],.flow::before,.flow::after,.active .timeline::after{transition:none!important}}
+</style>
 </head>
 <body>
 <main id="deck" aria-label="희망이음 회계 입력 자동화 제안 슬라이드">
@@ -193,33 +224,174 @@
   </section>
 
   <div id="progress"><div id="progress-fill"></div></div>
-  <div id="motion-state">← → / SPACE · 슬라이드 이동　M · 모션 일시정지　? · 도움말</div>
-  <div id="nav"><span class="hint" id="nav-label">1 / 13</span><button id="prev" aria-label="이전 슬라이드">‹</button><button id="next" aria-label="다음 슬라이드">›</button></div>
-  <div id="help" role="dialog" aria-modal="true" aria-label="발표 조작 도움말"><div class="help-box"><h2>발표 조작</h2><p><b>→ / Space / 클릭</b>다음 슬라이드</p><p><b>← / Backspace</b>이전 슬라이드</p><p><b>Home / End</b>처음 / 마지막</p><p><b>F</b>전체 화면</p><p><b>M</b>모션 일시정지</p><p><b>?</b>도움말 열기·닫기</p><p><b>터치 스와이프</b>좌우 이동</p><button id="close-help">닫기</button></div></div>
+  <div id="motion-state">→ / SPACE · 다음 대사·모션　PgDn · 다음 장　P · 발표자 창　N · 메모　? · 도움말</div>
+  <div id="nav"><span class="hint" id="nav-label">1 / 13</span><button id="presenter-launch" class="notes-launch" aria-label="발표자 창 열기">대사 P</button><button id="prev" aria-label="이전 대사와 모션">‹</button><button id="next" aria-label="다음 대사와 모션">›</button></div>
+  <div id="help" role="dialog" aria-modal="true" aria-label="발표 조작 도움말"><div class="help-box"><h2>대사에 맞춰 진행</h2><p><b>→ / Space / 클릭</b>다음 대사·모션</p><p><b>← / Backspace</b>이전 대사·모션</p><p><b>PageDown / PageUp</b>다음 / 이전 슬라이드</p><p><b>P / N</b>발표자 별도 창 / 화면 메모</p><p><b>R</b>현재 슬라이드 처음</p><p><b>Home / End</b>첫 장 / 마지막 장</p><p><b>F / M</b>전체 화면 / 모션 일시정지</p><p><b>?</b>도움말 열기·닫기</p><button id="close-help">닫기</button></div></div>
 </main>
-<script>
-  const deck=document.getElementById('deck');
-  const slides=[...document.querySelectorAll('.slide')];
-  const progress=document.getElementById('progress-fill');
-  const navLabel=document.getElementById('nav-label');
-  const help=document.getElementById('help');
-  let current=0;
-  let touchStart=null;
-  function fit(){const scale=Math.min(innerWidth/1600,innerHeight/900);document.documentElement.style.setProperty('--scale',String(scale));}
-  function animateCounters(slide){slide.querySelectorAll('[data-count]').forEach(el=>{const target=Number(el.dataset.count);const suffix=el.dataset.suffix||'';if(document.body.classList.contains('pause-motion')||matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=target+suffix;return;}const start=performance.now();const duration=950;function frame(now){if(!slide.classList.contains('active'))return;let t=Math.min((now-start)/duration,1);let n=Math.round(target*(1-Math.pow(1-t,3)));el.textContent=n+suffix;if(t<1)requestAnimationFrame(frame)}requestAnimationFrame(frame)})}
-  function go(index){index=Math.max(0,Math.min(slides.length-1,index));if(index===current)return;slides[current].classList.remove('active');current=index;slides[current].classList.add('active');progress.style.width=((current+1)/slides.length*100)+'%';navLabel.textContent=(current+1)+' / '+slides.length;animateCounters(slides[current]);history.replaceState(null,'','#'+(current+1));}
-  function toggleHelp(){help.style.display=help.style.display==='flex'?'none':'flex'}
-  function toggleMotion(){document.body.classList.toggle('pause-motion')}
-  function toggleFullscreen(){if(document.fullscreenElement)document.exitFullscreen();else deck.requestFullscreen?.().catch(()=>{})}
-  document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();go(current+1)});
-  document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();go(current-1)});
-  document.getElementById('close-help').addEventListener('click',toggleHelp);
-  help.addEventListener('click',e=>{if(e.target===help)toggleHelp()});
-  deck.addEventListener('click',e=>{if(e.target.closest('#nav,#help'))return;go(current+1)});
-  addEventListener('keydown',e=>{if(help.style.display==='flex'&&e.key==='Escape'){toggleHelp();return}if(['ArrowRight',' ','PageDown'].includes(e.key)){e.preventDefault();go(current+1)}else if(['ArrowLeft','Backspace','PageUp'].includes(e.key)){e.preventDefault();go(current-1)}else if(e.key==='Home'){go(0)}else if(e.key==='End'){go(slides.length-1)}else if(e.key.toLowerCase()==='m'){toggleMotion()}else if(e.key.toLowerCase()==='f'){toggleFullscreen()}else if(e.key==='?'){toggleHelp()}});
-  deck.addEventListener('touchstart',e=>{touchStart=e.touches[0].clientX},{passive:true});
-  deck.addEventListener('touchend',e=>{if(touchStart===null)return;const d=e.changedTouches[0].clientX-touchStart;if(Math.abs(d)>65)go(current+(d<0?1:-1));touchStart=null},{passive:true});
-  addEventListener('resize',fit);fit();const hash=Number(location.hash.slice(1));if(Number.isInteger(hash)&&hash>1&&hash<=slides.length)go(hash-1);else{progress.style.width=(100/slides.length)+'%';navLabel.textContent='1 / '+slides.length;}
+<!-- SPEAKER PANEL START -->
+<aside id="speaker-panel" aria-label="발표자 대사" hidden>
+ <div class="speaker-top"><span id="speaker-status">발표자 메모 · 화면 공유 중에는 P로 별도 창을 여세요.</span><button id="close-notes" aria-label="메모 닫기">닫기</button></div>
+ <select id="slide-picker" aria-label="슬라이드 선택"></select>
+ <h2 id="speaker-title"></h2><div class="speaker-meta" id="speaker-meta"></div>
+ <h3 id="cue-label"></h3><p id="cue-speech" aria-live="polite"></p>
+ <div class="speaker-actions"><button id="notes-prev">← 이전 대사</button><button id="notes-next">다음 대사 →</button><button id="notes-restart">이 장 처음</button><button id="popout-notes">별도 창</button></div>
+ <p class="speaker-next" id="next-cue"></p>
+ <details><summary>이 장의 예상 질문·답변</summary><h3 id="qa-question"></h3><p id="qa-answer"></p></details>
+ <p class="speaker-help">지금 보이는 대사를 말한 뒤 → 또는 Space를 누르면 다음 모션과 대사가 함께 나타납니다. PageDown / PageUp은 장 단위 이동, R은 이 장 처음입니다. 자동 음성 인식은 사용하지 않습니다.</p>
+</aside>
+<!-- SPEAKER PANEL END -->
+
+
+
+<script id="narration-data" type="application/json">[{"title": "표지", "goal": "제안의 범위와 발표 순서를 안내한다.", "qa": ["700만 원에 모든 연동이 포함되나요?", "최초 제안은 700만 원·50일입니다. 포함 은행 양식 수와 승인된 연동 수단을 확인해 범위를 확정하겠습니다."], "cues": [{"label": "인사와 핵심 목표", "selectors": [], "speech": "안녕하세요. 오늘은 은행 거래내역을 담당자가 검토하고 확정할 수 있는 전표 데이터로 바꾸는 과정을 설명드리겠습니다. 파일을 올린 뒤 어떤 판단을 시스템이 돕고, 어떤 확인을 담당자가 하게 되는지 순서대로 보시겠습니다."}, {"label": "오늘 설명할 흐름", "selectors": [".cover .subtitle", ".ring", ".beam"], "speech": "은행마다 다른 엑셀을 같은 구조로 읽고, 개인정보를 가명 표시한 뒤 수입·지출 분류의 근거를 보여드리겠습니다. 마지막에는 희망이음의 어느 화면까지 반영해야 완료인지 함께 확인하겠습니다. 지금 보실 거래와 화면은 제안 방식을 설명하기 위한 예시입니다."}, {"label": "제안 조건", "selectors": [".meta"], "speech": "최초 제안 금액은 700만 원, 수행 기간은 50일입니다. 실제 은행 양식 수와 희망이음 연동 권한을 확인해 포함 범위를 확정하겠습니다. 먼저 이 업무에 적용할 수 있는 수행 경험을 말씀드리겠습니다."}]}, {"title": "관련 수행 경험", "goal": "검증된 관련 경험을 이번 과제와 연결한다.", "qa": ["희망이음 직접 연동 실적도 있나요?", "직접 구축한 실적은 없습니다. 정형 데이터 연동 경험을 적용하되, 희망이음은 공식 규격과 시험 권한부터 검증하겠습니다."], "cues": [{"label": "경험 소개", "selectors": [], "speech": "이 과제에는 서로 다른 형식의 거래를 검증하고, 개인정보 접근을 통제하며, 실패한 처리를 추적하는 경험이 필요하다고 보고 있습니다. 최초 제안에 기재한 관련 이력을 세 가지로 설명드리겠습니다."}, {"label": "8년 운영 경험", "selectors": [".credential:nth-child(1)"], "speech": "공무원 맞춤형복지 시스템에서 약 8년 동안 기술 리더로 근무했습니다. 실제 운영 중 발생하는 예외를 처리하고, 업무가 이어질 수 있도록 운영 안정성을 관리한 경험이 있습니다."}, {"label": "85만 명 개인정보", "selectors": [".credential:nth-child(2)"], "speech": "약 85만 명의 개인정보를 다루면서 누가 어떤 데이터에 접근할 수 있는지 관리했습니다. 이번에도 기관별 데이터와 역할별 권한, 원본 조회와 변경 이력을 설계에 반영하겠습니다."}, {"label": "대량 거래 연동", "selectors": [".credential:nth-child(3)"], "speech": "카드사 5곳의 이용 데이터, 연간 약 1억 건 규모의 정형 데이터 연동을 수행했습니다. 네이버페이와 페이코 결제 이력 연동 경험도 있습니다. 데이터가 들어왔다는 사실뿐 아니라 빠진 거래, 중복 거래, 재처리 결과까지 확인하는 것이 중요했습니다."}, {"label": "이번 업무에 적용", "selectors": [".credentials-foot"], "speech": "이 경험을 은행 양식 표준화와 중복 검증, 재처리 이력 관리에 적용하겠습니다. 희망이음 직접 연동 구축 경험은 없으므로, 해당 부분은 실제 문서와 고객 화면, 시험 환경으로 먼저 검증하겠습니다. 이어서 현재 업무를 어떻게 이해했는지 말씀드리겠습니다."}]}, {"title": "현재 업무와 목표", "goal": "자동화가 줄여야 할 판단과 확인 업무를 설명한다.", "qa": ["어떤 업무 시간이 줄어드나요?", "양식 확인·분류 후보 작성·오류 탐색을 줄이는 것이 목표입니다. 감소 시간은 실제 처리량과 샘플로 측정하겠습니다."], "cues": [{"label": "업무 이해", "selectors": [], "speech": "고객께서 요청하신 기본 입력방식을 바탕으로, 파일을 읽는 단계부터 실제 결의서나 전표에 반영하는 단계까지 연결해 보았습니다. 먼저 시간이 많이 드는 부분을 짚겠습니다."}, {"label": "판단이 필요한 이유", "selectors": [".split > .col:first-child"], "speech": "은행마다 열 이름과 날짜 형식이 다르고, 같은 적요도 기관마다 다른 계정과목으로 처리할 수 있습니다. 따라서 한 행을 옮겨 적는 작업과 함께, 거래의 의미를 판단하고 확인하는 과정을 지원해야 합니다."}, {"label": "입력 품질 확인", "selectors": [".subrow:nth-child(1)"], "speech": "첫 번째는 파일이 지원하는 양식인지, 필수값이나 거래 행이 빠지지 않았는지 확인하는 일입니다. 이 단계에서 문제를 발견해 담당자에게 이유를 보여드리겠습니다."}, {"label": "분류 후보 제시", "selectors": [".subrow:nth-child(2)"], "speech": "두 번째는 기관의 기준에 맞는 수입·지출 계정 후보를 제시하는 일입니다. 어떤 규칙 때문에 후보가 나왔는지도 함께 표시하겠습니다."}, {"label": "예외 보정", "selectors": [".subrow:nth-child(3)"], "speech": "세 번째는 기준이 없거나 여러 규칙이 충돌한 거래를 따로 모으는 일입니다. 담당자는 이런 예외를 먼저 확인하고 필요한 값을 보정하게 됩니다."}, {"label": "결과 추적", "selectors": [".subrow:nth-child(4)"], "speech": "마지막으로 확정한 거래가 어디까지 반영됐는지, 실패했다면 어느 단계에서 멈췄는지 남기겠습니다. 이 네 가지를 실제 처리 순서로 연결해 보겠습니다."}]}, {"title": "제안 업무 흐름", "goal": "업로드에서 반영 확인까지 여섯 단계를 설명한다.", "qa": ["확정하면 바로 희망이음 승인이 되나요?", "도구 안의 확정과 희망이음의 결의서·전표 승인은 별도 단계입니다. 권한과 연동 범위를 확인해 연결하겠습니다."], "cues": [{"label": "여섯 단계 소개", "selectors": [], "speech": "담당자 입장에서 보게 될 전체 처리 순서입니다. 각 단계의 결과가 다음 단계로 넘어가며, 같은 거래를 끝까지 추적하도록 구성하겠습니다."}, {"label": "업로드", "selectors": [".flow", ".flow-step:nth-child(1)"], "speech": "먼저 기관과 은행 파일을 선택해 업로드합니다. 어떤 기관의 어느 기간 자료인지, 누가 올렸는지를 거래와 함께 기록하겠습니다."}, {"label": "표준화·가명 표시", "selectors": [".flow-step:nth-child(2)"], "speech": "그다음 날짜와 금액, 입출금 방향을 공통 형식으로 맞춥니다. 별도 가명 처리 화면에서는 이름과 전화번호를 정한 규칙으로 바꿔 검토하거나 공유할 수 있게 하겠습니다."}, {"label": "분류", "selectors": [".flow-step:nth-child(3)"], "speech": "표준화한 거래에 기관별 계정과목 규칙을 적용합니다. 분류 후보와 그 후보가 나온 근거를 함께 제시하겠습니다."}, {"label": "검토", "selectors": [".flow-step:nth-child(4)"], "speech": "오류와 중복 후보, 미분류 거래는 담당자가 확인합니다. 여러 계정이 후보로 나오면 담당자가 선택하고 그 결과를 기록하게 됩니다."}, {"label": "확정", "selectors": [".flow-step:nth-child(5)"], "speech": "검토가 끝난 건은 권한 있는 담당자가 확정합니다. 여기서의 확정은 이 도구 안의 승인 단계이며, 희망이음의 결의서 승인과는 구분해 설계하겠습니다."}, {"label": "반영", "selectors": [".flow-step:nth-child(6)"], "speech": "확정한 거래는 운영기관이 허용한 연동 방식으로 반영합니다. 반영 여부와 오류 사유를 대조하고, 재시도 전에 기존 반영 상태를 확인하겠습니다."}, {"label": "추적 연결", "selectors": [".flow-bottom"], "speech": "어느 단계에서 문제가 생겨도 원본 파일과 원본 행을 찾을 수 있도록 연결하겠습니다. 이 흐름의 첫 번째 핵심인 은행 엑셀 표준화를 자세히 보겠습니다."}]}, {"title": "은행 엑셀 표준화", "goal": "변환 전후 예시로 양식 매핑과 합계 검증을 설명한다.", "qa": ["처음 보는 은행 양식도 자동 인식하나요?", "지원하기로 합의한 양식부터 검증합니다. 처음 보는 구조는 확인 대상으로 표시하고 샘플 검증 뒤 추가하겠습니다."], "cues": [{"label": "표준화 목적", "selectors": [], "speech": "은행 엑셀은 같은 거래내역이어도 열 이름과 위치, 날짜와 금액 표기가 다릅니다. 이런 차이를 공통 거래 구조로 정리하겠습니다."}, {"label": "원본 파일", "selectors": [".ledger-visual > .sheet:first-child"], "speech": "왼쪽은 설명용 은행 파일입니다. 거래일, 입금액, 출금액, 적요가 각각 다른 열에 있습니다. 실제 개발에서는 은행별 머리글 위치와 합계행, 빈 행까지 샘플로 확인하겠습니다."}, {"label": "열 매핑과 형식 검증", "selectors": [".transformer"], "speech": "이 단계에서 원본 열을 공통 항목에 연결합니다. 날짜 표기와 금액의 쉼표, 입출금 방향을 통일하고 필수값을 검증합니다. 양식을 확실히 판단할 수 없으면 확인이 필요한 이유를 표시하겠습니다."}, {"label": "공통 거래 결과", "selectors": [".ledger-visual > .sheet:last-child"], "speech": "오른쪽처럼 일자, 수입·지출 방향, 금액을 같은 형태로 만들고 원본 행 번호를 남깁니다. 담당자가 결과를 확인하다가 의문이 생기면 해당 원본 행으로 돌아갈 수 있습니다."}, {"label": "검증 기준", "selectors": [".ledger-foot"], "speech": "변환 후에는 거래 행수와 입금·출금 합계를 원본과 대조하겠습니다. 지원 양식의 종류와 예외 처리 기준은 고객 샘플로 합의합니다. 다음은 이 자료에 포함된 개인정보를 어떻게 보여드릴지 설명드리겠습니다."}]}, {"title": "개인정보 가명 처리 페이지", "goal": "사용자가 요청한 별도 화면과 이름·전화번호 변환을 보여준다.", "qa": ["가명 처리한 자료를 그대로 희망이음에 보내나요?", "검토·공유용 가명 결과와 업무상 필요한 원본 필드는 사용 목적이 다를 수 있습니다. 필수 필드와 권한을 확인해 전송 범위를 정하겠습니다."], "cues": [{"label": "제공할 페이지", "selectors": [], "speech": "엑셀을 올리면 개인정보를 가명으로 변환해 확인하는 페이지도 제공하겠습니다. 화면에서 이름은 홍길동·홍길순 같은 가명으로, 전화번호는 정한 자리만 보이도록 처리하는 방식입니다."}, {"label": "입력 자료 확인", "selectors": [".privacy-panel:first-child"], "speech": "왼쪽 이름과 전화번호는 모두 설명용 가상 자료입니다. 실제 페이지에서는 처리할 이름·전화번호 열을 확인하고, 원본을 볼 수 있는 권한을 정하겠습니다."}, {"label": "첫 번째 변환", "selectors": [".privacy-arrow", ".privacy-panel.safe", ".privacy-panel.safe .privacy-row:nth-child(2)"], "speech": "첫 번째 사람의 이름은 홍길동으로 표시하고, 전화번호는 화면처럼 010-000-1234 형태로 바꿉니다. 이는 이름의 가명 표시와 전화번호 일부 마스킹을 설명하는 예시입니다."}, {"label": "두 번째 사람 구분", "selectors": [".privacy-panel.safe .privacy-row:nth-child(3)"], "speech": "두 번째 사람은 홍길순처럼 다른 가명으로 표시합니다. 가명만 보고 서로 다른 사람이 섞이지 않도록 구분 기준을 정하겠습니다. 실제 생성 규칙은 처리 인원과 고객 운영 방식에 맞춰 확정합니다."}, {"label": "반복 거래 일관성", "selectors": [".privacy-panel.safe .privacy-row:nth-child(4)", ".privacy-point:nth-child(1)"], "speech": "첫 번째 사람이 다시 나오면 같은 홍길동으로 표시하는 방식입니다. 동일인을 판단할 식별 기준과 기관별 적용 범위를 먼저 정하고, 그 범위 안에서 같은 사람이 일관되게 보이도록 하겠습니다."}, {"label": "원본 접근과 기록", "selectors": [".privacy-point:nth-child(2)"], "speech": "원본과 가명을 연결하는 정보는 조회 권한과 이력을 관리하겠습니다. 원본 보관 기간, 누가 조회할 수 있는지, 어떤 자료를 내려받을 수 있는지는 고객과 함께 정할 사항입니다."}, {"label": "희망이음 반영 범위", "selectors": [".privacy-point:nth-child(3)"], "speech": "희망이음에 실명이나 연락처가 필요한 항목이 있는지는 별도로 확인하겠습니다. 검토·공유에 쓰는 가명 결과와 실제 반영에 필요한 필드를 확인한 뒤 전송 범위를 정하겠습니다. 이어서 거래 자체의 분류 기준을 보겠습니다."}]}, {"title": "자동 분류 기준", "goal": "설명 가능한 규칙과 예외 처리 원칙을 설명한다.", "qa": ["자동 분류 정확도를 보장하나요?", "실제 과거 전표를 기준으로 일치율·미분류율·오분류율을 측정하겠습니다. 샘플 확인 전에 수치를 약속하지 않습니다."], "cues": [{"label": "규칙 기반 분류", "selectors": [], "speech": "초기 분류는 고객이 이해하고 확인할 수 있는 규칙부터 시작하겠습니다. 기관별 계정과목표와 과거 처리 사례를 받아 입출금 방향, 적요, 거래처 조건을 조합하겠습니다."}, {"label": "입금 규칙", "selectors": [".rule-line:nth-child(1)"], "speech": "예를 들어 입금 거래에 이용료라는 적요가 있으면 수입 계정 후보를 제시합니다. 단어 하나만으로 최종 확정하는 것이 아니라 기관의 계정과목 기준과 함께 판단하겠습니다."}, {"label": "출금 규칙", "selectors": [".rule-line:nth-child(2)"], "speech": "출금 거래는 등록한 거래처와 금액 조건 등을 조합할 수 있습니다. 같은 거래처라도 기관별 규칙이 다를 수 있으므로 적용 범위를 구분하겠습니다."}, {"label": "예외와 중복", "selectors": [".rule-line:nth-child(3)", ".rule-line:nth-child(4)"], "speech": "규칙이 충돌하거나 맞는 규칙이 없는 건은 담당자 검토로 보냅니다. 기간이 겹치거나 동일 거래로 의심되는 경우도 중복 후보로 표시해 확인하게 하겠습니다."}, {"label": "근거를 보는 예시", "selectors": [".decision"], "speech": "오른쪽 예시는 이용료 수입 후보와 함께 입금 방향, 적요 키워드, 기관 규칙을 보여주는 방식입니다. 실제 정확도는 과거 전표와 비교해 측정하고, 애매한 건은 자동 확정하지 않겠습니다. 그 검토 화면을 다음 장에서 보겠습니다."}]}, {"title": "담당자 검토와 이력", "goal": "예외를 먼저 검토하고 보정·확정·재처리를 추적한다.", "qa": ["담당자가 고치면 다음부터 자동 적용되나요?", "보정 이력은 남기되, 규칙으로 재사용할지는 승인과 기관별 적용 범위를 정하겠습니다. 한 번의 수정이 모든 기관에 퍼지지 않도록 하겠습니다."], "cues": [{"label": "검토 화면 소개", "selectors": [], "speech": "이 화면은 제안 기능을 설명하기 위한 목업입니다. 담당자가 모든 거래를 같은 깊이로 다시 보는 부담을 줄이고, 확인이 필요한 거래부터 볼 수 있게 하겠습니다."}, {"label": "분류 목록", "selectors": [".review-board"], "speech": "거래의 원본 적요, 분류 후보, 판정 근거, 상태를 나란히 보여드리겠습니다. 정상적으로 규칙이 일치한 거래도 근거를 열어 확인할 수 있도록 하겠습니다."}, {"label": "예외 먼저 확인", "selectors": [".review-row.on", ".review-side h3"], "speech": "노란색은 규칙이 없거나 중복이 의심되는 거래입니다. 이런 건을 우선 확인하고, 필요한 경우 원본과 기존 처리 이력을 대조하게 하겠습니다."}, {"label": "보정 기록", "selectors": [".review-side .point:nth-of-type(1)"], "speech": "분류를 바꾸면 변경 전후 값과 담당자를 기록합니다. 보정 내용을 다음 거래에도 사용할 규칙으로 만들지는 별도의 승인 기준을 정하겠습니다."}, {"label": "확정 권한", "selectors": [".review-side .point:nth-of-type(2)"], "speech": "검토와 전송 확정의 권한을 정하고 누가 언제 확정했는지 남깁니다. 실제 승인 단계는 고객의 업무 분장에 맞춰 정하겠습니다."}, {"label": "재처리", "selectors": [".review-side .point:nth-of-type(3)"], "speech": "실패한 건은 오류 원인과 이전 전송 상태를 확인한 뒤 재처리합니다. 이미 반영된 거래가 다시 등록되지 않도록 결과를 대조하는 절차를 넣겠습니다. 이제 희망이음에서 확인된 연동 범위를 설명드리겠습니다."}]}, {"title": "희망이음 연동 방식", "goal": "확인된 CS 기능과 ERP 외부 연동 표시를 구분한다.", "qa": ["CS 연계가 되면 ERP 결의서도 자동 생성되나요?", "현재 자료만으로 두 기능이 같은 경로라고 확인할 수 없습니다. 같은 거래를 고객의 CS·ERP 화면에서 대조하고 운영기관에 확인하겠습니다."], "cues": [{"label": "확인 범위 소개", "selectors": [], "speech": "연동은 매뉴얼에서 확인한 기능과 실제 개발에 필요한 조건을 나눠 설명드리겠습니다. 처음 제안 이후 고객께서 제공하신 공식 매뉴얼에서 외부 연계 기능을 추가로 확인했습니다."}, {"label": "CS 연계", "selectors": [".channel:nth-child(1)"], "speech": "표준연계모듈 사용법에는 외부 프로그램의 계정코드, 예산, 전표와 원장 데이터가 희망이음 CS연계현황에 표시되는 흐름이 나옵니다. 이 경로는 시군구보고에 필요한 정보 연계와 연결되어 있습니다."}, {"label": "ERP 결의서", "selectors": [".channel:nth-child(2)"], "speech": "2026년 ERP 회계 매뉴얼에는 외부 연계로 들어온 결의서를 현황에서 구분하는 설명이 있습니다. 다만 이 기능과 CS의 관계, 신규 개발사가 쓸 수 있는 규격과 승인 범위는 현재 자료만으로 확정할 수 없습니다."}, {"label": "입력 완료 합의", "selectors": [".integrate-foot"], "speech": "따라서 고객께서 말씀하시는 입력 완료가 CS 보고 데이터 반영인지, ERP 결의서 작성이나 승인인지, 전표 승인까지인지를 먼저 맞추겠습니다. 실제 한 건을 현재 메뉴에서 확인하고 운영기관의 규격과 시험 권한을 확보한 뒤 구현 범위를 정하겠습니다. 다음은 그 업무를 담을 기술 구성입니다."}]}, {"title": "기술 구성", "goal": "최초 제안의 기술을 업무 기능과 연결한다.", "qa": ["설치 프로그램이 필요한가요?", "담당자 화면은 Vue 웹으로 제안했습니다. 접속 환경과 운영 서버는 고객 환경을 확인해 정하겠습니다."], "cues": [{"label": "구성 소개", "selectors": [], "speech": "최초 제안대로 담당자 화면, 처리 서버, 기록 저장을 나눠 구성하겠습니다. 이렇게 나누면 양식이나 규칙이 바뀌었을 때 어느 부분을 고쳐야 하는지 명확해집니다."}, {"label": "업무 화면", "selectors": [".arch-col:nth-child(1)"], "speech": "Vue 웹 화면에서 파일을 업로드하고 가명 처리 결과, 분류 근거와 예외를 확인하게 하겠습니다. 기관과 담당자 역할에 따라 볼 수 있는 자료와 가능한 작업을 정하겠습니다."}, {"label": "처리 서버", "selectors": [".arch-link:nth-child(2)", ".arch-col:nth-child(3)"], "speech": "Python FastAPI 서버에서 업무 규칙과 권한, 전송을 처리합니다. pandas와 openpyxl로 은행 엑셀을 읽고 매핑·검증하며, 실제 샘플로 규칙을 보완하겠습니다."}, {"label": "기록 저장", "selectors": [".arch-link:nth-child(4)", ".arch-col:nth-child(5)"], "speech": "PostgreSQL에는 원본 거래와 표준 거래, 기관별 규칙, 보정과 전송 결과를 연결해 저장하겠습니다. 가명 대응 정보의 접근 범위도 업무 권한에 맞춰 설계합니다."}, {"label": "인터페이스 확정", "selectors": [".architecture-foot"], "speech": "희망이음 인터페이스는 공식 규격과 권한, 시험 결과에 맞춰 확정하겠습니다. 다음 일정에서 이 확인을 초기에 배치한 이유를 설명드리겠습니다."}]}, {"title": "50일 일정", "goal": "최초 제안 일정과 외부 연동 조건을 함께 설명한다.", "qa": ["운영기관 승인이 늦어지면 어떻게 하나요?", "첫 주에 확인 책임자와 기한을 정하겠습니다. 시험 권한이나 승인 일정이 지연되면 연동 범위·일정을 고객과 다시 합의하겠습니다."], "cues": [{"label": "50일 계획", "selectors": [], "speech": "전체 일정은 최초 제안과 같은 50일입니다. 특히 연동 방식과 권한 확인이 뒤로 밀리면 후반 작업에 영향을 주므로 첫 주에 집중해서 확인하겠습니다."}, {"label": "1–7일 분석", "selectors": [".timeline", ".period:nth-child(1)"], "speech": "1일부터 7일까지 은행 샘플과 계정과목, 실제 ERP 입력 화면, 연동 권한을 확인합니다. 가명 처리 대상과 동일인 기준, 원본 조회 정책도 이때 합의하겠습니다."}, {"label": "8–18일 표준화", "selectors": [".period:nth-child(2)"], "speech": "8일부터 18일까지 엑셀 매핑과 공통 거래 모델, 업로드와 검증을 개발합니다. 합의한 개인정보 변환 화면도 이 흐름에 배치하고 샘플로 확인하겠습니다."}, {"label": "19–30일 분류·검토", "selectors": [".period:nth-child(3)"], "speech": "19일부터 30일까지 기관별 분류 규칙과 검토 화면, 예외 보정과 확정 이력을 구현합니다. 실제 과거 전표를 기준으로 분류 결과를 점검하겠습니다."}, {"label": "31–40일 연동", "selectors": [".period:nth-child(4)"], "speech": "31일부터 40일까지는 확보한 공식 규격과 승인된 수단으로 연동을 구현하는 구간입니다. 건수와 필수값, 반영 결과를 검증하고 오류와 재처리 이력을 연결하겠습니다."}, {"label": "41–50일 인수", "selectors": [".period:nth-child(5)"], "speech": "41일부터 50일까지 실제 샘플로 인수 시험을 하고 오류를 보완하겠습니다. 소스와 설치·운영 매뉴얼을 정리하고 담당자가 운영할 수 있도록 인계하겠습니다."}, {"label": "외부 조건", "selectors": [".timeline-note"], "speech": "연동 단계는 필요한 시험 환경과 권한이 확보되는 것을 전제로 합니다. 외부 승인 조건이 달라지면 범위와 일정을 다시 합의하겠습니다. 각 단계의 완료 여부는 다음 장의 검수 기준으로 확인하겠습니다."}]}, {"title": "완료 기준과 결과물", "goal": "검수 가능한 결과를 제시한다.", "qa": ["정확도와 지원 은행 수는 언제 정하나요?", "실제 은행 파일과 과거 전표를 확인한 뒤 포함 양식 수와 측정 방법, 목표를 합의하겠습니다."], "cues": [{"label": "결과로 검수", "selectors": [], "speech": "완료 여부는 합의한 실제 샘플을 처리한 결과로 확인하겠습니다. 파일을 읽었다는 것부터 최종 반영 결과와 운영 인수까지 여섯 가지로 정리했습니다."}, {"label": "파일 변환", "selectors": [".criterion:nth-child(1)"], "speech": "첫째, 거래 행수와 입금·출금 합계가 원본과 일치하는지 확인합니다. 제외한 합계행이나 오류 행이 있으면 그 이유도 확인할 수 있어야 합니다."}, {"label": "분류 근거", "selectors": [".criterion:nth-child(2)"], "speech": "둘째, 분류 후보의 규칙과 예외 사유를 담당자가 확인할 수 있어야 합니다. 실제 과거 전표와 비교해 측정할 항목과 기준을 함께 정하겠습니다."}, {"label": "가명·보정 이력", "selectors": [".criterion:nth-child(3)"], "speech": "셋째, 합의한 범위에서 같은 사람이 같은 가명으로 변환되고 전화번호가 정한 형태로 표시되는지 확인합니다. 분류 보정 전후 값과 담당자 이력도 확인하겠습니다."}, {"label": "반영 결과", "selectors": [".criterion:nth-child(4)"], "speech": "넷째, 허용된 방식으로 희망이음에 반영한 결과와 오류 원인을 원본 거래에 연결합니다. 어디까지 반영돼야 완료인지는 앞에서 합의한 목표 화면으로 판단하겠습니다."}, {"label": "중복·재전송", "selectors": [".criterion:nth-child(5)"], "speech": "다섯째, 같은 파일을 다시 올리거나 일부 거래를 재처리하는 상황을 점검합니다. 기존 반영 상태를 확인하고 재처리 이력이 남는지 보겠습니다."}, {"label": "인수 자료", "selectors": [".criterion:nth-child(6)"], "speech": "여섯째, 요구사항과 매핑 기준, 데이터베이스 구조, 소스, 설치·운영 매뉴얼을 인계하겠습니다. 담당자가 실제 운영 절차를 따라 할 수 있는지도 확인하겠습니다."}, {"label": "수치와 범위 확정", "selectors": [".criterion-foot"], "speech": "지원 은행 양식 수와 분류 정확도 목표는 실제 자료를 보고 함께 정하겠습니다. 마지막으로 그 범위를 확정하기 위해 고객께 확인드릴 질문을 정리했습니다."}]}, {"title": "미팅에서 확인할 질문", "goal": "답변과 담당자·기한을 기록하며 범위를 확정한다.", "qa": ["미팅 후 무엇부터 전달하면 되나요?", "은행 양식별 샘플, 기관별 계정과목표와 과거 결의서, 현재 입력 화면과 권한 확인 담당자부터 정해 주시면 됩니다."], "cues": [{"label": "질의 시작", "selectors": [], "speech": "이제 실제 한 건을 기준으로 필요한 자료와 업무 범위를 맞추겠습니다. 답변을 들으면서 자료를 주실 담당자와 확인 기한을 같이 기록하겠습니다."}, {"label": "은행 양식과 개인정보", "selectors": [".ask:nth-child(1)"], "speech": "은행 양식은 몇 종류이고 이름이나 전화번호는 어느 열이나 적요에 들어 있나요? 양식별 샘플을 받을 수 있을까요? 자료 공유 시 사용할 개인정보 처리 방식도 함께 정하고 싶습니다. 여기서 고객 답변을 듣겠습니다."}, {"label": "분류 기준", "selectors": [".ask:nth-child(2)"], "speech": "기관별 계정과목표와 과거 수기 결의서 사례를 볼 수 있을까요? 특히 담당자마다 판단이 달랐던 거래나 한 건을 여러 항목으로 나눈 예외가 있으면 규칙을 정하는 데 도움이 됩니다. 답변과 제공 가능 시점을 기록하겠습니다."}, {"label": "입력 완료 지점", "selectors": [".ask:nth-child(3)"], "speech": "입력 완료는 CS 보고 반영, ERP 결의서 승인, 전표 승인 중 어느 지점을 뜻하나요? 현재 입력하는 거래 한 건을 실제 화면에서 따라가며 확인하고 싶습니다. 이 답에 따라 최종 검수 범위를 정하겠습니다."}, {"label": "기존 연동 이력", "selectors": [".ask:nth-child(4)"], "speech": "현재 사용 중인 계정에 외부 연동 결의서나 CS연계 사용 이력이 있나요? 기존 공급사 안내나 운영기관에서 받은 문서가 있다면 규격과 신청 경로를 확인하겠습니다."}, {"label": "권한과 문의 담당자", "selectors": [".ask:nth-child(5)"], "speech": "기관별 위탁근무자와 회계 승인 권한은 누가 관리하나요? 운영기관에 문의하고 시험 계정을 확인할 담당자도 정해 주시면 첫 주 확인 계획에 넣겠습니다."}, {"label": "원본 필드 확인", "selectors": [".ask:nth-child(6)"], "speech": "희망이음 반영에 실명이나 전화번호가 반드시 필요한 필드는 무엇인가요? 가명 결과를 어디까지 사용하고 원본은 누가 조회할지, 보관 기간은 어떻게 할지도 함께 확인하겠습니다."}, {"label": "마무리와 다음 행동", "selectors": [".ask-final"], "speech": "오늘 합의한 샘플과 계정과목표 제공 일정, 화면·권한 확인 담당자, 연동 가능 수단의 확인 기한을 정리해 공유하겠습니다. 확인된 범위를 기준으로 700만 원·50일 제안의 우선순위와 검수표를 확정하겠습니다. 추가로 가장 먼저 해결하고 싶은 업무가 있으시면 말씀 부탁드립니다."}]}]</script>
+<script id="presentation-runtime">
+'use strict';
+const narration=JSON.parse(document.getElementById('narration-data').textContent);
+const deck=document.getElementById('deck');
+const slides=[...document.querySelectorAll('.slide')];
+const progress=document.getElementById('progress-fill');
+const navLabel=document.getElementById('nav-label');
+const help=document.getElementById('help');
+const notes=document.getElementById('speaker-panel');
+const isPresenter=new URLSearchParams(location.search).get('presenter')==='1';
+const cueTargets=[];
+let current=0,step=0,touchStart=null,suppressClickUntil=0,presenterWindow=null;
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+if(narration.length!==slides.length)throw new Error('슬라이드 수와 대사 수가 다릅니다.');
+slides.forEach((slide,i)=>{
+ const targets=[];
+ narration[i].cues.forEach((cue,k)=>cue.selectors.forEach(selector=>{
+  const matches=[...slide.querySelectorAll(selector)];
+  if(!matches.length)throw new Error(`슬라이드 ${i+1}: 모션 대상 없음 ${selector}`);
+  matches.forEach(el=>{
+   if(el.hasAttribute('data-cue'))throw new Error(`중복 모션 대상: ${selector}`);
+   el.dataset.cue=String(k);targets.push(el);
+  });
+ }));
+ cueTargets.push(targets);
+ const option=document.createElement('option');option.value=String(i);option.textContent=`${i+1}. ${narration[i].title}`;
+ document.getElementById('slide-picker').append(option);
+});
+function fit(){document.documentElement.style.setProperty('--scale',String(Math.min(innerWidth/1600,innerHeight/900)));}
+function animateCounters(el){
+ el.querySelectorAll('[data-count]').forEach(counter=>{
+  const target=Number(counter.dataset.count),suffix=counter.dataset.suffix||'';
+  if(document.body.classList.contains('pause-motion')||reducedMotion.matches){counter.textContent=target+suffix;return;}
+  const start=performance.now(),owner=counter.closest('.slide');
+  function frame(now){
+   if(!owner.classList.contains('active')||!el.classList.contains('cue-visible'))return;
+   if(document.body.classList.contains('pause-motion')){counter.textContent=target+suffix;return;}
+   const t=Math.min((now-start)/950,1);counter.textContent=Math.round(target*(1-Math.pow(1-t,3)))+suffix;
+   if(t<1)requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+ });
+}
+function updateNotes(){
+ const data=narration[current],cue=data.cues[step];
+ document.getElementById('speaker-title').textContent=`${current+1}. ${data.title}`;
+ document.getElementById('speaker-meta').textContent=`대사 ${step+1} / ${data.cues.length} · ${step===0?'슬라이드 진입':`클릭 ${step}`} · ${data.goal}`;
+ document.getElementById('cue-label').textContent=cue.label;
+ document.getElementById('cue-speech').textContent=cue.speech;
+ const next=data.cues[step+1];
+ document.getElementById('next-cue').textContent=next?`다음: ${next.label}`:current<slides.length-1?`다음 슬라이드: ${narration[current+1].title}`:'발표 마지막 대사입니다.';
+ document.getElementById('qa-question').textContent=data.qa[0];
+ document.getElementById('qa-answer').textContent=data.qa[1];
+ document.getElementById('slide-picker').value=String(current);
+ document.getElementById('notes-prev').disabled=current===0&&step===0;
+ document.getElementById('notes-next').disabled=current===slides.length-1&&step===data.cues.length-1;
+}
+function sendState(){if(presenterWindow&&!presenterWindow.closed)presenterWindow.postMessage({type:'hope-slides-state',current,step},'*');}
+function render(){
+ slides.forEach((slide,i)=>{
+  const active=i===current;slide.classList.toggle('active',active);slide.setAttribute('aria-hidden',String(!active));
+  cueTargets[i].forEach(el=>{
+   const visible=active&&Number(el.dataset.cue)<=step,wasVisible=el.classList.contains('cue-visible');
+   el.classList.toggle('cue-visible',visible);el.setAttribute('aria-hidden',String(!visible));
+   if(visible&&!wasVisible)animateCounters(el);
+  });
+ });
+ slides[current].style.setProperty('--flow-progress',String(Math.max(0,Math.min(1,(step-1)/5))));
+ slides[current].style.setProperty('--timeline-progress',String(Math.max(0,Math.min(1,(step-1)/4))));
+ progress.style.width=((current+(step+1)/narration[current].cues.length)/slides.length*100)+'%';
+ navLabel.textContent=`${current+1} / ${slides.length} · 대사 ${step+1}/${narration[current].cues.length}`;
+ document.getElementById('prev').disabled=current===0&&step===0;
+ document.getElementById('next').disabled=current===slides.length-1&&step===narration[current].cues.length-1;
+ try{history.replaceState(null,'',`#${current+1}${step?'.'+step:''}`);}catch{}
+ updateNotes();sendState();
+}
+function setPosition(index,cue=0){
+ current=Math.max(0,Math.min(slides.length-1,index));
+ step=Math.max(0,Math.min(narration[current].cues.length-1,cue));render();
+}
+function runAction(action,value){
+ if(action==='next'){if(step<narration[current].cues.length-1)setPosition(current,step+1);else if(current<slides.length-1)setPosition(current+1);}
+ else if(action==='prev'){if(step>0)setPosition(current,step-1);else if(current>0)setPosition(current-1,narration[current-1].cues.length-1);}
+ else if(action==='next-slide'){if(current<slides.length-1)setPosition(current+1);}
+ else if(action==='prev-slide'){if(current>0)setPosition(current-1);}
+ else if(action==='home')setPosition(0);
+ else if(action==='end')setPosition(slides.length-1);
+ else if(action==='restart')setPosition(current);
+ else if(action==='jump'&&Number.isInteger(value))setPosition(value);
+}
+function dispatch(action,value){
+ if(isPresenter&&window.opener&&!window.opener.closed){window.opener.postMessage({type:'hope-slides-action',action,value},'*');}
+ else runAction(action,value);
+}
+function toggleHelp(){help.style.display=help.style.display==='flex'?'none':'flex';}
+function openPresenter(){
+ if(presenterWindow&&!presenterWindow.closed){presenterWindow.focus();sendState();return;}
+ const url=new URL(location.href);url.searchParams.set('presenter','1');
+ presenterWindow=window.open(url.href,'hopeacct-presenter','popup,width=1000,height=850');
+ if(!presenterWindow){notes.hidden=false;document.getElementById('speaker-status').textContent='팝업이 차단되어 현재 화면에 대사를 표시합니다.';}
+}
+function toggleFullscreen(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{});}
+function toggleMotion(){document.body.classList.toggle('pause-motion');}
+document.getElementById('next').addEventListener('click',()=>dispatch('next'));
+document.getElementById('prev').addEventListener('click',()=>dispatch('prev'));
+document.getElementById('presenter-launch').addEventListener('click',openPresenter);
+document.getElementById('notes-next').addEventListener('click',()=>dispatch('next'));
+document.getElementById('notes-prev').addEventListener('click',()=>dispatch('prev'));
+document.getElementById('notes-restart').addEventListener('click',()=>dispatch('restart'));
+document.getElementById('close-notes').addEventListener('click',()=>{notes.hidden=true;});
+document.getElementById('popout-notes').addEventListener('click',()=>{openPresenter();if(presenterWindow)notes.hidden=true;});
+document.getElementById('slide-picker').addEventListener('change',e=>dispatch('jump',Number(e.target.value)));
+document.getElementById('close-help').addEventListener('click',toggleHelp);
+help.addEventListener('click',e=>{if(e.target===help)toggleHelp();});
+deck.addEventListener('click',e=>{if(e.target.closest('#nav,#help')||performance.now()<suppressClickUntil)return;dispatch('next');});
+addEventListener('keydown',e=>{
+ if(e.target.closest('select,input,textarea')||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
+ if(help.style.display==='flex'){if(e.key==='Escape'||e.key==='?')toggleHelp();return;}
+ let action=null;
+ if(e.key==='PageDown'||(e.shiftKey&&e.key==='ArrowRight'))action='next-slide';
+ else if(e.key==='PageUp'||(e.shiftKey&&e.key==='ArrowLeft'))action='prev-slide';
+ else if(['ArrowRight',' '].includes(e.key))action='next';
+ else if(['ArrowLeft','Backspace'].includes(e.key))action='prev';
+ else if(e.key==='Home')action='home';
+ else if(e.key==='End')action='end';
+ else if(e.key.toLowerCase()==='r')action='restart';
+ if(action){e.preventDefault();dispatch(action);return;}
+ if(e.key.toLowerCase()==='n'&&!isPresenter)notes.hidden=!notes.hidden;
+ else if(e.key.toLowerCase()==='p'&&!isPresenter)openPresenter();
+ else if(e.key.toLowerCase()==='m')toggleMotion();
+ else if(e.key.toLowerCase()==='f')toggleFullscreen();
+ else if(e.key==='?'&&!isPresenter)toggleHelp();
+ else if(e.key==='Escape'&&!notes.hidden&&!isPresenter)notes.hidden=true;
+});
+deck.addEventListener('touchstart',e=>{if(e.target.closest('#nav,#help'))return;touchStart=e.touches[0].clientX;},{passive:true});
+deck.addEventListener('touchend',e=>{if(touchStart===null)return;const d=e.changedTouches[0].clientX-touchStart;if(Math.abs(d)>65){suppressClickUntil=performance.now()+600;dispatch(d<0?'next':'prev');}touchStart=null;},{passive:true});
+addEventListener('message',e=>{
+ const data=e.data;if(!data||typeof data!=='object')return;
+ if(isPresenter&&e.source===window.opener&&data.type==='hope-slides-state'&&Number.isInteger(data.current)&&Number.isInteger(data.step))setPosition(data.current,data.step);
+ else if(!isPresenter&&e.source===presenterWindow){if(data.type==='hope-slides-ready')sendState();else if(data.type==='hope-slides-action')runAction(data.action,data.value);}
+});
+function restoreHash(){const match=location.hash.match(/^#(\d+)(?:\.(\d+))?$/);setPosition(match?Number(match[1])-1:0,match?Number(match[2]||0):0);}
+addEventListener('hashchange',restoreHash);addEventListener('resize',fit);fit();restoreHash();
+if(isPresenter){
+ document.body.classList.add('presenter-mode');notes.hidden=false;
+ document.getElementById('speaker-status').textContent=window.opener?'발표 화면과 연결됨 · 이 창에서 다음 대사를 진행하세요.':'독립 대사 보기 · 원본 슬라이드의 P 키로 열면 화면과 연결됩니다.';
+ if(window.opener)window.opener.postMessage({type:'hope-slides-ready'},'*');
+}
 </script>
 </body>
 </html>
