@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07121f">
+  <title>희망이음 회계 입력 자동화 | 제안 설명</title>
+  <style>
+    :root{--ink:#eaf4f4;--muted:#9cb5bc;--line:rgba(196,232,230,.18);--cyan:#69ecd7;--blue:#77afff;--lime:#d5ed82;--amber:#ffcf8a;--red:#ff8c8c;--bg:#07121f;--bg2:#0b2030;--scale:1}
+    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#040b14;color:var(--ink);font-family:Apple SD Gothic Neo,Pretendard,Noto Sans KR,Malgun Gothic,system-ui,sans-serif;-webkit-font-smoothing:antialiased}button{font:inherit}button:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}#deck{position:absolute;left:50%;top:50%;width:1600px;height:900px;overflow:hidden;transform:translate(-50%,-50%) scale(var(--scale));transform-origin:center;background:var(--bg);box-shadow:0 40px 120px #000a;isolation:isolate}.slide{position:absolute;inset:0;padding:86px 106px 96px;overflow:hidden;background:radial-gradient(circle at 75% 20%,rgba(23,83,103,.29),transparent 39%),linear-gradient(137deg,#07121f,#0a1c2a 58%,#081625);opacity:0;visibility:hidden;transform:translateX(90px) scale(.985);transition:opacity .7s ease,transform .8s cubic-bezier(.16,.84,.25,1),visibility 0s .8s}.slide.active{opacity:1;visibility:visible;transform:none;transition-delay:0s}.slide::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(169,231,232,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(169,231,232,.045) 1px,transparent 1px);background-size:80px 80px;mask-image:linear-gradient(90deg,transparent 5%,#000 64%);pointer-events:none}.slide::after{content:"";position:absolute;z-index:-1;right:-180px;top:-310px;width:850px;height:850px;border:1px solid rgba(105,236,215,.1);border-radius:50%;box-shadow:0 0 0 95px rgba(105,236,215,.016),0 0 0 190px rgba(105,236,215,.01);pointer-events:none}.slide.active::after{animation:orb 18s linear infinite}.brand{position:absolute;left:106px;top:42px;font-size:17px;font-weight:800;letter-spacing:.22em;color:#d8f8f2}.brand small{font-weight:600;color:var(--muted);letter-spacing:.14em;margin-left:20px}.section{position:absolute;right:108px;top:43px;font-size:16px;letter-spacing:.14em;color:var(--muted)}.eyebrow{display:block;font-size:18px;letter-spacing:.16em;font-weight:800;color:var(--cyan);margin-bottom:20px}.title{font-size:72px;line-height:1.16;letter-spacing:-.055em;font-weight:800;margin:0;word-break:keep-all}.title .accent{color:var(--cyan)}.subtitle{font-size:27px;line-height:1.55;letter-spacing:-.025em;color:var(--muted);margin:26px 0 0;word-break:keep-all}.source{position:absolute;left:106px;bottom:76px;right:270px;font-size:15px;color:#8fa9af;line-height:1.4}.page{position:absolute;right:108px;bottom:76px;font-size:18px;letter-spacing:.1em;color:var(--muted)}.rule{width:100%;height:1px;background:var(--line);margin:32px 0}.em{color:var(--cyan)}.amber{color:var(--amber)}.lime{color:var(--lime)}.red{color:var(--red)}.muted{color:var(--muted)}.kicker{font-size:22px;color:var(--cyan);font-weight:700;letter-spacing:-.02em}.big{font-size:45px;line-height:1.27;font-weight:700;letter-spacing:-.04em;word-break:keep-all}.copy{font-size:25px;line-height:1.57;color:#c9dddf;letter-spacing:-.025em;word-break:keep-all}.tiny{font-size:18px;line-height:1.5;color:var(--muted)}.thin{font-weight:400}.stroke{color:transparent;-webkit-text-stroke:1px rgba(190,231,233,.4)}.reveal{opacity:0;transform:translateY(24px)}.active .reveal{animation:rise .75s cubic-bezier(.16,.84,.25,1) forwards;animation-delay:var(--d,0ms)}.glow{filter:drop-shadow(0 0 20px rgba(105,236,215,.25))}.measure{font-variant-numeric:tabular-nums}.tag{display:inline-block;padding:8px 14px;border:1px solid rgba(105,236,215,.42);border-radius:2px;color:var(--cyan);font-weight:750;font-size:17px;letter-spacing:.03em}.hairline{border-top:1px solid var(--line)}
+    #progress{position:absolute;z-index:30;bottom:0;left:0;width:100%;height:5px;background:rgba(255,255,255,.08)}#progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue));transition:width .65s ease;box-shadow:0 0 18px var(--cyan)}#nav{position:absolute;z-index:50;right:82px;bottom:26px;display:flex;gap:14px;align-items:center}#nav button{width:42px;height:42px;border:1px solid rgba(207,239,236,.3);border-radius:50%;background:rgba(7,18,31,.7);color:var(--ink);cursor:pointer;font-size:22px;transition:background .2s,border-color .2s,transform .2s}#nav button:hover{background:rgba(105,236,215,.16);border-color:var(--cyan);transform:translateY(-2px)}#nav .hint{color:var(--muted);font-size:15px;margin-right:8px}#motion-state{position:absolute;z-index:40;left:106px;bottom:28px;font-size:14px;color:#68858e;letter-spacing:.08em}
+    .cover .title{position:absolute;top:248px;left:106px;font-size:94px;line-height:1.14;max-width:1100px}.cover .subtitle{position:absolute;top:511px;left:112px;font-size:28px;color:#bbd5d7}.cover .meta{position:absolute;left:112px;bottom:141px;display:flex;gap:40px;color:#93afb7;font-size:20px}.cover .ring{position:absolute;right:-120px;top:80px;width:680px;height:680px;border:1px solid rgba(105,236,215,.24);border-radius:50%;box-shadow:0 0 0 70px rgba(105,236,215,.035),0 0 0 140px rgba(105,236,215,.018);animation:orb 16s linear infinite}.cover .ring::before{content:"";position:absolute;inset:100px;border-radius:50%;border:1px dashed rgba(105,236,215,.32);animation:orb 12s linear infinite reverse}.cover .ring::after{content:"";position:absolute;left:50%;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--cyan);box-shadow:0 0 24px var(--cyan)}.cover .beam{position:absolute;width:610px;height:2px;right:-100px;top:425px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);transform:rotate(-30deg);filter:blur(1px);animation:beam 4.5s ease-in-out infinite}
+    .credentials{display:flex;gap:46px;margin-top:87px}.credential{width:405px;padding-top:22px;border-top:1px solid rgba(105,236,215,.55)}.credential strong{display:block;font-size:61px;line-height:1;color:var(--cyan);letter-spacing:-.06em;font-weight:780}.credential p{font-size:24px;line-height:1.4;color:#d3e5e4;margin:22px 0 0}.credential small{display:block;margin-top:11px;color:var(--muted);font-size:18px}.credentials .reveal:nth-child(2){--d:170ms}.credentials .reveal:nth-child(3){--d:340ms}.credentials-foot{margin-top:52px;font-size:23px;color:#b8d1d3}.credentials-foot strong{color:var(--ink)}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:74px;margin-top:75px}.split .col{min-width:0}.large-quote{font-size:45px;line-height:1.42;letter-spacing:-.05em;font-weight:740;word-break:keep-all}.split .subrow{padding:20px 0;border-bottom:1px solid var(--line);font-size:23px;line-height:1.3;color:#c5dcde}.split .subrow:first-child{border-top:1px solid var(--line)}.split .subrow b{color:var(--cyan);margin-right:18px}.split .subrow.reveal:nth-child(2){--d:180ms}.split .subrow.reveal:nth-child(3){--d:330ms}.split .subrow.reveal:nth-child(4){--d:480ms}
+    .flow{display:flex;align-items:center;gap:0;margin-top:113px;position:relative}.flow::before{content:"";position:absolute;left:48px;right:48px;top:46px;height:2px;background:rgba(105,236,215,.3)}.flow::after{content:"";position:absolute;left:48px;top:43px;width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 18px var(--cyan);animation:packet 7s linear infinite}.flow-step{position:relative;flex:1;text-align:center}.flow-step .dot{position:relative;display:block;width:94px;height:94px;line-height:86px;margin:0 auto 30px;background:#0a2332;border:2px solid rgba(105,236,215,.55);border-radius:50%;font-size:28px;font-weight:800;color:var(--cyan);box-shadow:0 0 32px rgba(105,236,215,.1)}.flow-step h3{font-size:27px;letter-spacing:-.04em;margin:0 0 12px}.flow-step p{font-size:19px;line-height:1.4;color:var(--muted);margin:0 auto;max-width:155px}.flow-step:nth-child(2){--d:100ms}.flow-step:nth-child(3){--d:220ms}.flow-step:nth-child(4){--d:340ms}.flow-step:nth-child(5){--d:460ms}.flow-step:nth-child(6){--d:580ms}.flow-bottom{margin-top:76px;border-top:1px solid var(--line);padding-top:28px;font-size:25px;color:#c7dcdd}
+    .ledger-visual{display:grid;grid-template-columns:450px 110px 560px;gap:38px;align-items:center;margin-top:40px}.sheet{height:320px;border:1px solid rgba(160,209,208,.25);background:rgba(10,33,48,.78);box-shadow:0 30px 60px rgba(0,0,0,.22);overflow:hidden;position:relative}.sheet-head{height:55px;padding:13px 26px;font-size:24px;font-weight:750;background:rgba(105,236,215,.11);border-bottom:1px solid var(--line)}.sheet-head span{font-size:17px;color:var(--muted);font-weight:500;margin-left:14px}.sheet table{width:100%;border-collapse:collapse;text-align:left;font-size:18px}.sheet th,.sheet td{padding:10px 14px;border-bottom:1px solid rgba(200,229,229,.11)}.sheet th{font-weight:650;color:#8bb8bd;background:rgba(255,255,255,.035)}.sheet td{color:#d3e6e5}.sheet tr{opacity:.45}.active .sheet tr:nth-child(1){animation:rowon .5s .4s forwards}.active .sheet tr:nth-child(2){animation:rowon .5s .8s forwards}.active .sheet tr:nth-child(3){animation:rowon .5s 1.2s forwards}.active .sheet tr:nth-child(4){animation:rowon .5s 1.6s forwards}.active .sheet tr:nth-child(5){animation:rowon .5s 2s forwards}.sheet .highlight{color:var(--cyan)}.transformer{display:flex;align-items:center;justify-content:center;position:relative;height:320px}.transformer .chevron{font-size:100px;color:var(--cyan);text-shadow:0 0 24px rgba(105,236,215,.5);animation:chev 2s ease-in-out infinite}.transformer::before,.transformer::after{content:"";position:absolute;top:50%;left:10px;width:100px;height:1px;background:linear-gradient(90deg,transparent,var(--cyan));animation:stream 1.6s ease-in-out infinite}.transformer::after{animation-delay:.8s}.mapping-note{position:absolute;bottom:-26px;left:0;width:100%;text-align:center;font-size:19px;color:#a6c0c4}.ledger-foot{display:flex;gap:32px;margin-top:49px;font-size:21px;color:#d1e6e5}.ledger-foot span{padding-top:14px;border-top:1px solid rgba(105,236,215,.45);flex:1}
+    .rule-visual{display:grid;grid-template-columns:48% 52%;margin-top:62px;min-height:420px}.rule-list{border-top:1px solid var(--line)}.rule-line{display:grid;grid-template-columns:70px 1fr 150px;align-items:center;height:98px;border-bottom:1px solid var(--line);font-size:23px}.rule-line .idx{color:var(--cyan);font-size:21px}.rule-line .result{font-size:20px;text-align:right;color:var(--lime)}.rule-line.danger .result{color:var(--amber)}.rule-line.reveal:nth-child(2){--d:170ms}.rule-line.reveal:nth-child(3){--d:340ms}.rule-line.reveal:nth-child(4){--d:510ms}.decision{position:relative;padding:29px 42px 25px 70px}.decision .needle{position:absolute;left:24px;top:23px;width:3px;height:0;background:var(--cyan);box-shadow:0 0 20px var(--cyan)}.active .decision .needle{animation:growH 1s .8s forwards}.decision .sample{font-size:20px;color:var(--muted);letter-spacing:.1em}.decision .word{font-size:52px;font-weight:780;margin:20px 0 34px;letter-spacing:-.05em}.decision .word mark{color:var(--cyan);background:rgba(105,236,215,.14);padding:0 8px}.decision .outcome{border-top:1px solid var(--line);padding-top:22px;font-size:25px}.decision .outcome p{font-size:19px;color:var(--muted);margin:12px 0}.decision .flag{display:inline-block;color:var(--amber);font-size:18px;margin-top:40px}
+    .review{display:grid;grid-template-columns:800px 1fr;gap:70px;margin-top:48px}.review-board{height:345px;border:1px solid rgba(170,220,220,.28);background:#0b2331;overflow:hidden}.review-header{display:flex;justify-content:space-between;padding:15px 26px;font-size:21px;background:rgba(105,236,215,.09);border-bottom:1px solid var(--line)}.review-headline{display:grid;grid-template-columns:190px 200px 200px 150px;padding:10px 26px;color:#8fb0b5;font-size:17px;border-bottom:1px solid var(--line)}.review-row{display:grid;grid-template-columns:190px 200px 200px 150px;padding:14px 26px;font-size:20px;border-bottom:1px solid rgba(214,238,235,.09);background:rgba(255,255,255,.02)}.review-row.on{box-shadow:inset 4px 0 0 var(--amber);background:rgba(255,207,138,.06)}.review-row .state{font-weight:700;color:var(--lime)}.review-row.on .state{color:var(--amber)}.active .review-row.on{animation:pulse 2.3s ease-in-out infinite}.review-side{padding-top:4px}.review-side h3{font-size:38px;line-height:1.24;margin:0 0 22px;letter-spacing:-.04em}.review-side .point{padding:12px 0;border-top:1px solid var(--line);font-size:22px;color:#c5dbdd}.review-side .point b{color:var(--cyan);display:block;font-size:18px;margin-bottom:5px}.review-side .point:nth-child(3){--d:170ms}.review-side .point:nth-child(4){--d:340ms}
+    .integrate{display:grid;grid-template-columns:1fr 1fr;gap:72px;margin-top:48px}.channel{position:relative;min-height:340px;border-top:2px solid var(--cyan);padding-top:24px}.channel:nth-child(2){border-color:var(--amber)}.channel h3{font-size:43px;letter-spacing:-.04em;margin:0 0 12px}.channel .confirmed{font-size:20px;font-weight:700;color:var(--cyan);margin-bottom:13px}.channel:nth-child(2) .confirmed{color:var(--amber)}.channel p{font-size:23px;line-height:1.42;max-width:530px;color:#d2e3e4;word-break:keep-all}.channel .path{font-size:19px;color:#a7c3c6;position:absolute;bottom:20px;left:0;border-top:1px solid var(--line);padding-top:12px;width:90%}.integrate-foot{position:absolute;left:106px;right:106px;bottom:130px;padding:17px 24px;background:rgba(255,207,138,.08);border-left:3px solid var(--amber);font-size:21px;color:#f4dfc3}.channel .pulse-point{position:absolute;right:45px;top:39px;width:14px;height:14px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 15px rgba(105,236,215,.07);animation:pulse 2s infinite}.channel:nth-child(2) .pulse-point{background:var(--amber);box-shadow:0 0 0 15px rgba(255,207,138,.08)}
+    .architecture{position:relative;display:grid;grid-template-columns:1fr 130px 1fr 130px 1fr;align-items:center;gap:0;margin-top:67px}.arch-col{height:315px;padding:22px 17px 18px 0;border-top:2px solid var(--cyan)}.arch-col b{display:block;font-size:30px;margin-bottom:12px}.arch-col .tech{font-size:20px;color:var(--cyan);margin-bottom:17px}.arch-col p{font-size:22px;line-height:1.42;color:#d0e0e1;margin:0}.arch-col .example{margin-top:23px;color:var(--muted);font-size:18px}.arch-link{height:2px;margin:0 10px;background:linear-gradient(90deg,rgba(105,236,215,.2),var(--cyan),rgba(105,236,215,.2));position:relative}.arch-link::after{content:"";position:absolute;top:-6px;left:0;width:14px;height:14px;border-radius:50%;background:var(--cyan);box-shadow:0 0 15px var(--cyan);animation:archPacket 3s linear infinite}.architecture .arch-col:nth-of-type(3){--d:220ms}.architecture .arch-col:nth-of-type(5){--d:440ms}.architecture-foot{position:absolute;left:106px;bottom:142px;font-size:24px;color:#d4e4e4}
+    .timeline{margin-top:61px;position:relative}.timeline::before{content:"";position:absolute;left:0;right:0;top:21px;height:2px;background:rgba(105,236,215,.22)}.timeline::after{content:"";position:absolute;left:0;top:21px;height:2px;width:0;background:var(--cyan);box-shadow:0 0 15px var(--cyan)}.active .timeline::after{animation:growW 2.4s .3s forwards}.timeline-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}.period{position:relative;padding-top:51px}.period::before{content:"";position:absolute;left:0;top:10px;width:24px;height:24px;border:2px solid var(--cyan);background:#0d2634;border-radius:50%;box-shadow:0 0 0 8px rgba(105,236,215,.055)}.period strong{font-size:29px;color:var(--cyan);font-variant-numeric:tabular-nums}.period h3{font-size:28px;line-height:1.3;margin:19px 0 10px;letter-spacing:-.04em}.period p{font-size:19px;line-height:1.42;color:var(--muted);margin:0}.period:nth-child(2){--d:150ms}.period:nth-child(3){--d:300ms}.period:nth-child(4){--d:450ms}.period:nth-child(5){--d:600ms}.timeline-note{margin-top:44px;padding:15px 24px;border-left:3px solid var(--amber);background:rgba(255,207,138,.075);font-size:21px;line-height:1.35;color:#f3dcc0}
+    .criteria{display:grid;grid-template-columns:1fr 1fr;gap:12px 70px;margin-top:49px}.criterion{min-height:108px;border-top:1px solid var(--line);padding-top:14px;display:grid;grid-template-columns:52px 1fr;gap:18px}.criterion .n{color:var(--cyan);font-size:22px}.criterion h3{margin:0 0 7px;font-size:25px}.criterion p{margin:0;color:var(--muted);font-size:19px;line-height:1.36}.criterion:nth-child(2){--d:140ms}.criterion:nth-child(3){--d:280ms}.criterion:nth-child(4){--d:420ms}.criterion:nth-child(5){--d:560ms}.criterion:nth-child(6){--d:700ms}.criterion-foot{position:absolute;bottom:137px;left:106px;font-size:22px;color:#d3e4e3}
+    .ask-list{margin-top:44px;counter-reset:q}.ask{counter-increment:q;display:grid;grid-template-columns:90px 1fr;border-top:1px solid var(--line);padding:15px 0;font-size:25px;letter-spacing:-.035em;line-height:1.3;word-break:keep-all}.ask::before{content:"0" counter(q);font-size:22px;color:var(--cyan);font-weight:700}.ask:nth-child(2){--d:140ms}.ask:nth-child(3){--d:280ms}.ask:nth-child(4){--d:420ms}.ask:nth-child(5){--d:560ms}.ask-final{position:absolute;bottom:129px;left:106px;color:#d9eeee;font-size:25px;font-weight:600}
+    .closing .title{font-size:88px;margin-top:125px;max-width:1150px}.closing .subtitle{max-width:980px;margin-top:48px}.closing .call{margin-top:94px;border-top:1px solid var(--line);padding-top:23px;font-size:27px;color:#d5e8e7}.closing .call strong{color:var(--cyan)}.closing .ring{right:-220px;top:150px}
+    #help{position:absolute;z-index:70;inset:0;background:rgba(3,9,17,.88);display:none;align-items:center;justify-content:center}.help-box{width:650px;padding:55px 60px;border:1px solid rgba(105,236,215,.4);background:#0b2231;box-shadow:0 30px 100px #000a}.help-box h2{font-size:36px;margin:0 0 28px}.help-box p{font-size:21px;line-height:1.55;color:#d4e5e5;margin:13px 0}.help-box b{color:var(--cyan);display:inline-block;min-width:190px}.help-box button{margin-top:25px;border:1px solid var(--cyan);background:transparent;color:var(--cyan);padding:12px 23px;cursor:pointer}
+    body.pause-motion .slide *,body.pause-motion .slide *::before,body.pause-motion .slide *::after{animation-play-state:paused!important}body.pause-motion .reveal{opacity:1!important;transform:none!important}body.pause-motion .slide{transition:none!important}@media(prefers-reduced-motion:reduce){.slide,.slide::after,.slide *,.slide *::before,.slide *::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+    @keyframes rise{to{opacity:1;transform:translateY(0)}}@keyframes orb{to{transform:rotate(360deg)}}@keyframes beam{50%{opacity:.22;transform:rotate(-25deg) translateX(40px)}}@keyframes packet{0%{left:48px;opacity:0}6%{opacity:1}92%{opacity:1}100%{left:calc(100% - 48px);opacity:0}}@keyframes rowon{to{opacity:1}}@keyframes chev{50%{transform:translateX(9px);opacity:.55}}@keyframes stream{0%{opacity:0;transform:translateX(-60px)}55%{opacity:1}100%{opacity:0;transform:translateX(90px)}}@keyframes growH{to{height:350px}}@keyframes growW{to{width:100%}}@keyframes pulse{50%{filter:brightness(1.55);box-shadow:inset 4px 0 0 var(--amber),0 0 25px rgba(255,207,138,.15)}}@keyframes archPacket{to{left:100%}}
+  </style>
+</head>
+<body>
+<main id="deck" aria-label="희망이음 회계 입력 자동화 제안 슬라이드">
+  <section class="slide cover active" aria-label="표지">
+    <div class="brand">NETTLICA <small>PROJECT PROPOSAL</small></div><div class="section">2026.09.28</div>
+    <div class="ring"></div><div class="beam"></div>
+    <span class="eyebrow reveal" style="position:absolute;left:112px;top:205px">희망이음 회계 입력 자동화 제안</span>
+    <h1 class="title reveal" style="--d:120ms">은행 거래내역을<br><span class="accent">검토 가능한 전표</span>로</h1>
+    <p class="subtitle reveal" style="--d:350ms">서로 다른 엑셀 양식부터 분류, 담당자 확정, 희망이음 반영까지</p>
+    <div class="meta reveal" style="--d:520ms"><span>제안 금액 7,000,000원</span><span>수행 기간 50일</span></div>
+    <div class="page">01 / 12</div>
+  </section>
+
+  <section class="slide" aria-label="관련 수행 경험">
+    <div class="brand">NETTLICA <small>PROPOSAL</small></div><div class="section">01 · 수행 경험</div>
+    <span class="eyebrow reveal">관련 운영·연동 경험</span>
+    <h2 class="title reveal" style="--d:90ms">민감한 데이터와<br><span class="accent">대량 거래 처리 경험</span></h2>
+    <div class="credentials">
+      <div class="credential reveal"><strong data-count="8" data-suffix="년">8년</strong><p>공무원 맞춤형복지 시스템<br>기술 리더</p><small>최초 제안에 기재된 수행 이력</small></div>
+      <div class="credential reveal"><strong data-count="85" data-suffix="만 명">85만 명</strong><p>개인정보 관리 규모</p><small>접근 통제와 운영 안정성 경험</small></div>
+      <div class="credential reveal"><strong data-count="1" data-suffix="억 건/년">1억 건/년</strong><p>카드사 5곳의 정형 데이터<br>연동 처리 규모</p><small>네이버페이·페이코 결제 이력 연동</small></div>
+    </div>
+    <p class="credentials-foot reveal" style="--d:500ms">이 경험을 <strong>은행 양식 표준화, 중복 검증, 재처리 이력</strong>에 적용하겠습니다.</p>
+    <p class="source">희망이음 직접 연동 완료 사례는 보유 실적으로 제시하지 않습니다. 수치와 이력은 최초 제안내용 기준입니다.</p><div class="page">02 / 12</div>
+  </section>
+
+  <section class="slide" aria-label="현재 업무와 목표">
+    <div class="brand">NETTLICA <small>PROPOSAL</small></div><div class="section">02 · 업무 이해</div>
+    <span class="eyebrow reveal">현재 업무와 목표</span><h2 class="title reveal" style="--d:90ms">입력 전에 필요한 판단을<br><span class="accent">화면에 드러냅니다</span></h2>
+    <div class="split">
+      <div class="col reveal" style="--d:160ms"><div class="large-quote">은행마다 파일이 다르고,<br>기관마다 <span class="amber">분류 기준</span>이 다릅니다.</div><p class="copy" style="margin-top:35px">한 행을 옮겨 적는 일보다 어떤 수입·지출 항목인지 판단하고 확인하는 데 시간이 듭니다.</p></div>
+      <div class="col"><div class="subrow reveal"><b>01</b> 파일 양식과 누락을 확인</div><div class="subrow reveal"><b>02</b> 기관별 규칙으로 분류 후보 제시</div><div class="subrow reveal"><b>03</b> 애매한 거래만 담당자가 보정</div><div class="subrow reveal"><b>04</b> 확정 후 반영 결과와 오류 추적</div></div>
+    </div>
+    <p class="source">고객 요청: 은행별 엑셀 자동 인식과 수입·지출 분류 방법을 미팅에서 명확히 설명.</p><div class="page">03 / 12</div>
+  </section>
+
+  <section class="slide" aria-label="제안 업무 흐름">
+    <div class="brand">NETTLICA <small>PROPOSAL</small></div><div class="section">03 · 업무 흐름</div>
+    <span class="eyebrow reveal">담당자가 실제로 보는 처리 순서</span><h2 class="title reveal" style="--d:90ms">업로드부터 반영 확인까지<br><span class="accent">한 건씩 추적합니다</span></h2>
+    <div class="flow">
+      <div class="flow-step reveal"><span class="dot">01</span><h3>업로드</h3><p>기관과 은행 파일 선택</p></div>
+      <div class="flow-step reveal"><span class="dot">02</span><h3>표준화</h3><p>열·날짜·금액 형식 통일</p></div>
+      <div class="flow-step reveal"><span class="dot">03</span><h3>분류</h3><p>계정과목 후보와 근거 표시</p></div>
+      <div class="flow-step reveal"><span class="dot">04</span><h3>검토</h3><p>오류·중복·미분류 보정</p></div>
+      <div class="flow-step reveal"><span class="dot">05</span><h3>확정</h3><p>담당자 승인과 변경 이력</p></div>
+      <div class="flow-step reveal"><span class="dot">06</span><h3>반영</h3><p>허용된 방식과 결과 대조</p></div>
+    </div>
+    <div class="flow-bottom reveal" style="--d:700ms">각 단계에서 원본 파일·원본 행·처리 상태를 연결해 오류 원인과 재처리 이력을 남깁니다.</div>
+    <div class="page">04 / 12</div>
+  </section>
+
+  <section class="slide" aria-label="은행 엑셀 표준화">
+    <div class="brand">NETTLICA <small>PROPOSAL</small></div><div class="section">04 · 엑셀 표준화</div>
+    <span class="eyebrow reveal">은행별 엑셀 양식 처리</span><h2 class="title reveal" style="--d:90ms">열 이름이 달라도<br><span class="accent">같은 거래 구조</span>로 변환</h2>
+    <div class="ledger-visual">
+      <div class="sheet reveal" style="--d:100ms"><div class="sheet-head">은행 A <span>원본 거래내역</span></div><table><thead><tr><th>거래일</th><th>입금</th><th>출금</th><th>적요</th></tr></thead><tbody><tr><td>09.03</td><td>100,000</td><td>–</td><td>이용료</td></tr><tr><td>09.06</td><td>–</td><td>35,000</td><td>소모품</td></tr><tr><td>09.11</td><td>80,000</td><td>–</td><td>후원금</td></tr><tr><td>09.15</td><td>–</td><td>12,000</td><td>수수료</td></tr></tbody></table></div>
+      <div class="transformer"><span class="chevron">›</span><span class="mapping-note">열 매핑 · 형식 검증</span></div>
+      <div class="sheet reveal" style="--d:400ms"><div class="sheet-head">공통 거래 형식 <span>검토 가능한 결과</span></div><table><thead><tr><th>일자</th><th>방향</th><th>금액</th><th>원본 행</th></tr></thead><tbody><tr><td>2026.09.03</td><td class="highlight">수입</td><td>100,000</td><td>#2</td></tr><tr><td>2026.09.06</td><td class="highlight">지출</td><td>35,000</td><td>#3</td></tr><tr><td>2026.09.11</td><td class="highlight">수입</td><td>80,000</td><td>#4</td></tr><tr><td>2026.09.15</td><td class="highlight">지출</td><td>12,000</td><td>#5</td></tr></tbody></table></div>
+    </div>
+    <div class="ledger-foot"><span>머리글·날짜·입출금 표기를 은행별로 매핑</span><span>원본과 변환 결과의 행수·합계 대조</span><span>처음 보는 양식은 확인 대상으로 표시</span></div>
+    <p class="source">화면의 거래와 금액은 설명용 예시입니다. 실제 지원 양식은 고객 샘플로 합의합니다.</p><div class="page">05 / 12</div>
+  </section>
+
+  <section class="slide" aria-label="자동 분류 기준">
+    <div class="brand">NETTLICA <small>PROPOSAL</small></div><div class="section">05 · 자동 분류</div>
+    <span class="eyebrow reveal">설명 가능한 규칙부터 적용</span><h2 class="title reveal" style="--d:90ms">분류 결과와 함께<br><span class="accent">근거를 보여줍니다</span></h2>
+    <div class="rule-visual">
+      <div class="rule-list">
+        <div class="rule-line reveal"><span class="idx">R01</span><span>입금 + 적요 ‘이용료’</span><span class="result">수입 후보</span></div>
+        <div class="rule-line reveal"><span class="idx">R02</span><span>출금 + 거래처 일치</span><span class="result">지출 후보</span></div>
+        <div class="rule-line danger reveal"><span class="idx">R03</span><span>규칙 충돌 또는 미분류</span><span class="result">담당자 검토</span></div>
+        <div class="rule-line danger reveal"><span class="idx">R04</span><span>기간 겹침·동일 거래</span><span class="result">중복 후보</span></div>
+      </div>
+      <div class="decision"><div class="needle"></div><div class="sample">TRANSACTION SAMPLE</div><div class="word">09.03 입금 <mark>이용료</mark></div><div class="outcome">수입 계정 후보: 이용료 수입<p>근거: 입금 방향, 적요 키워드, 기관별 계정과목 규칙</p></div><span class="flag">애매한 건은 자동 확정하지 않습니다.</span></div>
+    </div>
+    <p class="source">규칙과 예시는 제안 방식입니다. 계정과목표와 과거 수기 전표로 분류 기준과 정확도를 검증합니다.</p><div class="page">06 / 12</div>
+  </section>
+
+  <section class="slide" aria-label="담당자 검토와 이력">
+    <div class="brand">NETTLICA <small>PROPOSAL</small></div><div class="section">06 · 검토와 확정</div>
+    <span class="eyebrow reveal">예외에 시간을 쓰는 검토 화면</span><h2 class="title reveal" style="--d:90ms">담당자가 바꾼 판단도<br><span class="accent">기록에 남깁니다</span></h2>
+    <div class="review">
+      <div class="review-board reveal" style="--d:160ms"><div class="review-header"><b>2026년 9월 거래 검토</b><span>기관 A · 은행 A</span></div><div class="review-headline"><span>원본 적요</span><span>분류 후보</span><span>판정 근거</span><span>상태</span></div><div class="review-row"><span>이용료 9월</span><span>이용료 수입</span><span>기관 규칙 R01</span><span class="state">일치</span></div><div class="review-row on"><span>홍길동 입금</span><span>미분류</span><span>규칙 없음</span><span class="state">검토 필요</span></div><div class="review-row"><span>소모품 구입</span><span>소모품비</span><span>거래처 규칙 R02</span><span class="state">일치</span></div><div class="review-row on"><span>이체 100,000</span><span>중복 후보</span><span>기간 겹침</span><span class="state">검토 필요</span></div></div>
+      <div class="review-side"><h3 class="reveal">전부 다시 보는 대신<br><span class="amber">예외를 먼저 확인</span></h3><div class="point reveal"><b>분류 보정</b>변경 전·후 값과 담당자 기록</div><div class="point reveal"><b>전송 확정</b>확정 권한과 시점을 분리</div><div class="point reveal"><b>실패 재처리</b>오류 원인과 이전 전송 상태 확인</div></div>
+    </div>
+    <p class="source">실제 화면이 아니라 제안 기능을 설명하기 위한 목업입니다. 이름과 거래는 가상 데이터입니다.</p><div class="page">07 / 12</div>
+  </section>
+
+  <section class="slide" aria-label="희망이음 연동 방식">
+    <div class="brand">NETTLICA <small>PROPOSAL</small></div><div class="section">07 · 희망이음 연동</div>
+    <span class="eyebrow reveal">확인된 기능과 확인할 범위</span><h2 class="title reveal" style="--d:90ms">외부 연계는 확인했습니다.<br><span class="accent">목표 화면은 함께 검증합니다</span></h2>
+    <div class="integrate">
+      <div class="channel reveal" style="--d:170ms"><span class="pulse-point"></span><div class="confirmed">공식 매뉴얼에서 확인</div><h3>CS 연계</h3><p>외부 프로그램의 계정코드·예산·전표·원장 데이터가 희망이음의 CS연계현황에 표시됩니다.</p><div class="path">시군구보고에 필요한 정보 연계</div></div>
+      <div class="channel reveal" style="--d:320ms"><span class="pulse-point"></span><div class="confirmed">현행 화면·운영기관 확인 필요</div><h3>ERP 결의서</h3><p>2026년 ERP 매뉴얼은 외부 연동 결의서를 현황에서 구분합니다. 신규 개발사의 규격과 승인 범위는 확인이 필요합니다.</p><div class="path">결의서 작성·승인, 전표처리 단계 대조</div></div>
+    </div>
+    <div class="integrate-foot reveal" style="--d:500ms">고객의 “입력 완료”가 CS 보고 데이터 반영인지, ERP 결의서·승인 전표인지 먼저 합의합니다.</div>
+    <p class="source">근거: 표준연계모듈 시스템사용법 2026.04, ERP 회계 사용자매뉴얼 2026.05. 기술 규격·신청·시험 권한은 별도 확인.</p><div class="page">08 / 12</div>
+  </section>
+
+  <section class="slide" aria-label="기술 구성">
+    <div class="brand">NETTLICA <small>PROPOSAL</small></div><div class="section">08 · 기술 구성</div>
+    <span class="eyebrow reveal">최초 제안의 기술 구성</span><h2 class="title reveal" style="--d:90ms">업무 화면과 변환 규칙,<br><span class="accent">이력을 분리해 관리</span></h2>
+    <div class="architecture">
+      <div class="arch-col reveal"><b>담당자 화면</b><div class="tech">Vue</div><p>업로드 상태와 분류 근거를 확인하고, 예외를 보정·확정합니다.</p><div class="example">기관별 권한 · 승인 이력</div></div><div class="arch-link"></div>
+      <div class="arch-col reveal"><b>처리·연동 서버</b><div class="tech">Python · FastAPI</div><p>pandas와 openpyxl로 은행 파일을 읽고 매핑·검증·분류합니다.</p><div class="example">허용된 연동 방식만 구현</div></div><div class="arch-link"></div>
+      <div class="arch-col reveal"><b>기록 저장</b><div class="tech">PostgreSQL</div><p>원본과 표준 거래, 기관별 규칙, 보정 및 전송 결과를 연결합니다.</p><div class="example">오류 추적 · 재처리</div></div>
+    </div>
+    <p class="architecture-foot reveal" style="--d:600ms">희망이음 연동 인터페이스는 공식 규격·권한·시험 결과에 맞춰 확정합니다.</p>
+    <div class="page">09 / 12</div>
+  </section>
+
+  <section class="slide" aria-label="50일 일정">
+    <div class="brand">NETTLICA <small>PROPOSAL</small></div><div class="section">09 · 수행 일정</div>
+    <span class="eyebrow reveal">최초 제안과 같은 50일 계획</span><h2 class="title reveal" style="--d:90ms">연동 방식은 <span class="accent">첫 주에 판정</span>하고<br>단계별로 검수합니다</h2>
+    <div class="timeline"><div class="timeline-grid">
+      <div class="period reveal"><strong>1–7일</strong><h3>업무 분석</h3><p>은행 샘플·계정과목·ERP 화면·연동 권한 확인</p></div>
+      <div class="period reveal"><strong>8–18일</strong><h3>표준화</h3><p>양식 매핑, 공통 전표, 업로드와 검증</p></div>
+      <div class="period reveal"><strong>19–30일</strong><h3>분류·검토</h3><p>기관별 규칙과 예외 보정, 확정 이력</p></div>
+      <div class="period reveal"><strong>31–40일</strong><h3>승인된 연동</h3><p>허용 수단 구현, 결과 대조와 재처리</p></div>
+      <div class="period reveal"><strong>41–50일</strong><h3>QA·인계</h3><p>실제 샘플 시험, 오류 보완, 소스·매뉴얼 인수</p></div>
+    </div></div>
+    <div class="timeline-note reveal" style="--d:750ms">연동 단계는 운영기관이 허용한 수단, 시험 환경과 권한을 확보한 경우에 진행합니다. 조건이 달라지면 고객과 범위를 다시 합의합니다.</div>
+    <div class="page">10 / 12</div>
+  </section>
+
+  <section class="slide" aria-label="완료 기준과 결과물">
+    <div class="brand">NETTLICA <small>PROPOSAL</small></div><div class="section">10 · 완료 기준</div>
+    <span class="eyebrow reveal">실제 샘플로 확인할 납품 기준</span><h2 class="title reveal" style="--d:90ms">“자동화됐다”를<br><span class="accent">결과로 검수합니다</span></h2>
+    <div class="criteria">
+      <div class="criterion reveal"><span class="n">01</span><div><h3>파일 변환</h3><p>합의한 은행 샘플의 행수·입출금 합계가 원본과 일치</p></div></div>
+      <div class="criterion reveal"><span class="n">02</span><div><h3>분류 근거</h3><p>기관별 규칙과 예외 사유를 담당자 화면에서 확인</p></div></div>
+      <div class="criterion reveal"><span class="n">03</span><div><h3>보정 이력</h3><p>변경 전후 값과 확정 담당자, 시점을 추적</p></div></div>
+      <div class="criterion reveal"><span class="n">04</span><div><h3>희망이음 결과</h3><p>승인된 방식의 반영 결과와 오류 원인을 거래와 연결</p></div></div>
+      <div class="criterion reveal"><span class="n">05</span><div><h3>중복·재전송</h3><p>기존 반영 여부를 확인하고 재처리 이력을 보관</p></div></div>
+      <div class="criterion reveal"><span class="n">06</span><div><h3>인수 자료</h3><p>요구사항·매핑 기준·DB·소스·설치/운영 매뉴얼</p></div></div>
+    </div>
+    <p class="criterion-foot reveal" style="--d:780ms">분류 정확도 목표와 포함 은행 양식 수는 실제 자료를 보고 함께 확정합니다.</p><div class="page">11 / 12</div>
+  </section>
+
+  <section class="slide" aria-label="미팅에서 확인할 질문">
+    <div class="brand">NETTLICA <small>PROPOSAL</small></div><div class="section">11 · 확인 질문</div>
+    <span class="eyebrow reveal">오늘 함께 정할 사항</span><h2 class="title reveal" style="--d:90ms">실제 한 건을 기준으로<br><span class="accent">범위를 확정하겠습니다</span></h2>
+    <div class="ask-list">
+      <div class="ask reveal">은행 양식은 몇 종류이며, 익명화 샘플을 받을 수 있나요?</div>
+      <div class="ask reveal">기관별 계정과목표와 과거 수기 결의서 사례를 볼 수 있나요?</div>
+      <div class="ask reveal">입력 완료는 CS 보고 반영, ERP 결의서 승인, 전표 승인 중 어디인가요?</div>
+      <div class="ask reveal">현재 계정에 외부 연동 결의서 또는 CS연계 사용 이력이 있나요?</div>
+      <div class="ask reveal">기관별 위탁근무자·회계승인 권한과 운영기관 문의 담당자는 누구인가요?</div>
+    </div>
+    <div class="ask-final reveal" style="--d:710ms">미팅 후 샘플·화면·권한 확인 일정을 함께 기록하겠습니다.</div><div class="page">12 / 12</div>
+  </section>
+
+  <div id="progress"><div id="progress-fill"></div></div>
+  <div id="motion-state">← → / SPACE · 슬라이드 이동　M · 모션 일시정지　? · 도움말</div>
+  <div id="nav"><span class="hint" id="nav-label">1 / 12</span><button id="prev" aria-label="이전 슬라이드">‹</button><button id="next" aria-label="다음 슬라이드">›</button></div>
+  <div id="help" role="dialog" aria-modal="true" aria-label="발표 조작 도움말"><div class="help-box"><h2>발표 조작</h2><p><b>→ / Space / 클릭</b>다음 슬라이드</p><p><b>← / Backspace</b>이전 슬라이드</p><p><b>Home / End</b>처음 / 마지막</p><p><b>F</b>전체 화면</p><p><b>M</b>모션 일시정지</p><p><b>?</b>도움말 열기·닫기</p><p><b>터치 스와이프</b>좌우 이동</p><button id="close-help">닫기</button></div></div>
+</main>
+<script>
+  const deck=document.getElementById('deck');
+  const slides=[...document.querySelectorAll('.slide')];
+  const progress=document.getElementById('progress-fill');
+  const navLabel=document.getElementById('nav-label');
+  const help=document.getElementById('help');
+  let current=0;
+  let touchStart=null;
+  function fit(){const scale=Math.min(innerWidth/1600,innerHeight/900);document.documentElement.style.setProperty('--scale',String(scale));}
+  function animateCounters(slide){slide.querySelectorAll('[data-count]').forEach(el=>{const target=Number(el.dataset.count);const suffix=el.dataset.suffix||'';if(document.body.classList.contains('pause-motion')||matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=target+suffix;return;}const start=performance.now();const duration=950;function frame(now){if(!slide.classList.contains('active'))return;let t=Math.min((now-start)/duration,1);let n=Math.round(target*(1-Math.pow(1-t,3)));el.textContent=n+suffix;if(t<1)requestAnimationFrame(frame)}requestAnimationFrame(frame)})}
+  function go(index){index=Math.max(0,Math.min(slides.length-1,index));if(index===current)return;slides[current].classList.remove('active');current=index;slides[current].classList.add('active');progress.style.width=((current+1)/slides.length*100)+'%';navLabel.textContent=(current+1)+' / '+slides.length;animateCounters(slides[current]);history.replaceState(null,'','#'+(current+1));}
+  function toggleHelp(){help.style.display=help.style.display==='flex'?'none':'flex'}
+  function toggleMotion(){document.body.classList.toggle('pause-motion')}
+  function toggleFullscreen(){if(document.fullscreenElement)document.exitFullscreen();else deck.requestFullscreen?.().catch(()=>{})}
+  document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();go(current+1)});
+  document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();go(current-1)});
+  document.getElementById('close-help').addEventListener('click',toggleHelp);
+  help.addEventListener('click',e=>{if(e.target===help)toggleHelp()});
+  deck.addEventListener('click',e=>{if(e.target.closest('#nav,#help'))return;go(current+1)});
+  addEventListener('keydown',e=>{if(help.style.display==='flex'&&e.key==='Escape'){toggleHelp();return}if(['ArrowRight',' ','PageDown'].includes(e.key)){e.preventDefault();go(current+1)}else if(['ArrowLeft','Backspace','PageUp'].includes(e.key)){e.preventDefault();go(current-1)}else if(e.key==='Home'){go(0)}else if(e.key==='End'){go(slides.length-1)}else if(e.key.toLowerCase()==='m'){toggleMotion()}else if(e.key.toLowerCase()==='f'){toggleFullscreen()}else if(e.key==='?'){toggleHelp()}});
+  deck.addEventListener('touchstart',e=>{touchStart=e.touches[0].clientX},{passive:true});
+  deck.addEventListener('touchend',e=>{if(touchStart===null)return;const d=e.changedTouches[0].clientX-touchStart;if(Math.abs(d)>65)go(current+(d<0?1:-1));touchStart=null},{passive:true});
+  addEventListener('resize',fit);fit();const hash=Number(location.hash.slice(1));if(Number.isInteger(hash)&&hash>1&&hash<=slides.length)go(hash-1);else{progress.style.width=(100/slides.length)+'%';navLabel.textContent='1 / '+slides.length;}
+</script>
+</body>
+</html>
