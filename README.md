@@ -35,3 +35,11 @@
 수정 후 `python3 scripts/build.py`를 실행하면 `index.html`에 대사·동작 코드를 내장하고 대본 문서를 함께 갱신합니다. 이후 변경한 대본을 Plane에도 업데이트해야 합니다. Plane 페이지와 Git 푸시는 빌드가 자동으로 실행하지 않습니다.
 
 구문 검사는 `node --check presentation.js`로 할 수 있습니다. 이번 변경은 DOM 환경에서 77개 큐의 대상·노출 상태, 앞뒤 이동·경계, 단축키, 도움말, 메모, 직접 링크, 발표자 창 메시지 동기화를 검증했습니다. 실제 브라우저의 화면 배치는 연결 환경에서 별도 확인이 필요합니다.
+
+## 배포 (hopeeum.devfor.link)
+
+- `Dockerfile`: nginx 정적 서빙 이미지. 빌드 컨텍스트의 슬라이드 파일만 복사
+- `compose.yaml`: Traefik(`hopeeum.devfor.link`, Let's Encrypt) + Sablier(접속 없으면 1시간 뒤 자동 stop) 라우팅
+- 필수 환경변수 없음. `TRAEFIK_NETWORK`만 선택적으로 재정의 가능
+- 로컬 실행: `docker compose up -d --build`
+- Portainer 배포 시: Git 리포 지정 후 Environment variables 없이 스택 생성

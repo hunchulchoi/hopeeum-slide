@@ -1,0 +1,9 @@
+.git
+scripts
+.env
+.env.*
+!.env.example
+docs
+Dockerfile
+compose.yaml
+.dockerignore
