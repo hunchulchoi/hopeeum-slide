@@ -24,6 +24,12 @@ slides.forEach((slide,i)=>{
  cueTargets.push(targets);
  const option=document.createElement('option');option.value=String(i);option.textContent=`${i+1}. ${narration[i].title}`;
  document.getElementById('slide-picker').append(option);
+ const item=document.createElement('li');
+ const btn=document.createElement('button');
+ btn.innerHTML=`<span class="num">${String(i+1).padStart(2,'0')}</span>${narration[i].title}`;
+ btn.addEventListener('click',e=>{e.stopPropagation();dispatch('jump',i);});
+ item.append(btn);
+ document.getElementById('slide-list').append(item);
 });
 function fit(){document.documentElement.style.setProperty('--scale',String(Math.min(innerWidth/1600,innerHeight/900)));}
 function animateCounters(el){
@@ -84,6 +90,7 @@ function render(){
  slides[current].style.setProperty('--flow-progress',String(Math.max(0,Math.min(1,(step-1)/5))));
  slides[current].style.setProperty('--timeline-progress',String(Math.max(0,Math.min(1,(step-1)/4))));
  progress.style.width=((current+(step+1)/narration[current].cues.length)/slides.length*100)+'%';
+ document.querySelectorAll('#slide-list button').forEach((b,bi)=>b.classList.toggle('current',bi===current));
  navLabel.textContent=`${current+1} / ${slides.length} · 대사 ${step+1}/${narration[current].cues.length}`;
  document.getElementById('prev').disabled=current===0&&step===0;
  document.getElementById('next').disabled=current===slides.length-1&&step===narration[current].cues.length-1;
@@ -130,7 +137,11 @@ document.getElementById('popout-notes').addEventListener('click',()=>{openPresen
 document.getElementById('slide-picker').addEventListener('change',e=>dispatch('jump',Number(e.target.value)));
 document.getElementById('close-help').addEventListener('click',toggleHelp);
 help.addEventListener('click',e=>{if(e.target===help)toggleHelp();});
-deck.addEventListener('click',e=>{if(e.target.closest('#nav,#help')||performance.now()<suppressClickUntil)return;dispatch('next');});
+document.querySelectorAll('.brand').forEach(b=>{
+ b.addEventListener('click',e=>{e.stopPropagation();dispatch('home');});
+ b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();dispatch('home');}});
+});
+deck.addEventListener('click',e=>{if(e.target.closest('#nav,#help,.brand')||performance.now()<suppressClickUntil)return;dispatch('next');});
 addEventListener('keydown',e=>{
  if(e.target.closest('select,input,textarea')||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
  if(help.style.display==='flex'){if(e.key==='Escape'||e.key==='?')toggleHelp();return;}

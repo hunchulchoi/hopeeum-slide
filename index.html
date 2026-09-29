@@ -71,12 +71,29 @@ body.presenter-mode #speaker-panel .speaker-timer{font-size:26px}
 :-webkit-full-screen #nav{opacity:0;transition:opacity .25s}
 :-webkit-full-screen #nav:hover,:-webkit-full-screen #nav:focus-within{opacity:1}
 .brand .brand-logo{height:42px;display:block;background:#fff;padding:6px 10px;border-radius:10px;box-shadow:0 2px 12px #0006}
+
+.brand{display:flex;align-items:center;gap:16px;cursor:pointer}
+.brand .brand-text{font-size:16px;font-weight:600;letter-spacing:.06em;color:var(--muted)}
+.brand:hover .brand-text{color:#d8f8f2}
+
+#slide-nav{position:fixed;left:0;top:0;bottom:0;z-index:90;display:flex;pointer-events:none}
+#slide-nav .edge{width:26px;flex:none;pointer-events:auto}
+#slide-nav .edge::after{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:5px;height:88px;border-radius:0 4px 4px 0;background:var(--cyan);opacity:.35;transition:opacity .25s}
+#slide-nav:hover .edge::after{opacity:.9}
+#slide-list{pointer-events:auto;min-width:340px;max-width:420px;margin:auto 0;max-height:82vh;overflow:auto;transform:translateX(calc(-100% - 30px));transition:transform .35s cubic-bezier(.16,.84,.25,1);background:#0b2231f2;border:1px solid #467a82;border-radius:0 14px 14px 0;padding:26px 22px;list-style:none;box-shadow:24px 0 80px #000a}
+#slide-nav:hover #slide-list,#slide-nav:focus-within #slide-list{transform:none}
+#slide-list li{margin:0}
+#slide-list button{width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;color:#a3bdc3;font-size:17px;line-height:1.45;padding:10px 14px;cursor:pointer;border-radius:0 8px 8px 0;font-family:inherit}
+#slide-list button:hover{background:#123747;color:#eaf4f4}
+#slide-list button.current{border-left-color:var(--cyan);color:#eaf4f4;background:#12374780;font-weight:700}
+#slide-list button .num{color:var(--cyan);font-variant-numeric:tabular-nums;font-weight:700;margin-right:10px}
+body.presenter-mode #slide-nav{display:none}
 </style>
 </head>
 <body>
 <main id="deck" aria-label="희망이음 회계 수기 입력 자동화 시스템 개발 제안 슬라이드">
   <section class="slide cover active" aria-label="표지">
-    <div class="brand"><img src="assets/wishket.png" alt="wishket" class="brand-logo"></div><div class="section">2026.09.28</div>
+    <div class="brand" role="button" tabindex="0" title="첫 장으로 이동" aria-label="첫 장으로 이동"><img src="assets/wishket.png" alt="wishket" class="brand-logo"><span class="brand-text">희망이음 회계 수기 입력 자동화 시스템 개발 제안</span></div><div class="section">2026.09.28</div>
     <div class="ring"></div><div class="beam"></div>
     <span class="eyebrow reveal" style="position:absolute;left:112px;top:205px">희망이음 회계 수기 입력 자동화 시스템 개발 제안</span>
     <h1 class="title reveal" style="--d:120ms">은행 거래내역을<br><span class="accent">검토 가능한 전표</span>로</h1>
@@ -86,7 +103,7 @@ body.presenter-mode #speaker-panel .speaker-timer{font-size:26px}
   </section>
 
   <section class="slide" aria-label="관련 수행 경험">
-    <div class="brand"><img src="assets/wishket.png" alt="wishket" class="brand-logo"></div><div class="section">01 · 수행 경험</div>
+    <div class="brand" role="button" tabindex="0" title="첫 장으로 이동" aria-label="첫 장으로 이동"><img src="assets/wishket.png" alt="wishket" class="brand-logo"><span class="brand-text">희망이음 회계 수기 입력 자동화 시스템 개발 제안</span></div><div class="section">01 · 수행 경험</div>
     <span class="eyebrow reveal">관련 운영·연동 경험</span>
     <h2 class="title reveal" style="--d:90ms">민감한 데이터와<br><span class="accent">대량 거래 처리 경험</span></h2>
     <div class="credentials">
@@ -99,7 +116,7 @@ body.presenter-mode #speaker-panel .speaker-timer{font-size:26px}
   </section>
 
   <section class="slide" aria-label="현재 업무와 목표">
-    <div class="brand"><img src="assets/wishket.png" alt="wishket" class="brand-logo"></div><div class="section">02 · 업무 이해</div>
+    <div class="brand" role="button" tabindex="0" title="첫 장으로 이동" aria-label="첫 장으로 이동"><img src="assets/wishket.png" alt="wishket" class="brand-logo"><span class="brand-text">희망이음 회계 수기 입력 자동화 시스템 개발 제안</span></div><div class="section">02 · 업무 이해</div>
     <span class="eyebrow reveal">현재 업무와 목표</span><h2 class="title reveal" style="--d:90ms">입력 전에 필요한 판단을<br><span class="accent">화면에 드러냅니다</span></h2>
     <div class="split">
       <div class="col reveal" style="--d:160ms"><div class="large-quote">은행마다 파일이 다르고,<br>기관마다 <span class="amber">분류 기준</span>이 다릅니다.</div><p class="copy" style="margin-top:35px">한 행을 옮겨 적는 일보다 어떤 수입·지출 항목인지 판단하고 확인하는 데 시간이 듭니다.</p></div>
@@ -109,7 +126,7 @@ body.presenter-mode #speaker-panel .speaker-timer{font-size:26px}
   </section>
 
   <section class="slide" aria-label="제안 업무 흐름">
-    <div class="brand"><img src="assets/wishket.png" alt="wishket" class="brand-logo"></div><div class="section">03 · 업무 흐름</div>
+    <div class="brand" role="button" tabindex="0" title="첫 장으로 이동" aria-label="첫 장으로 이동"><img src="assets/wishket.png" alt="wishket" class="brand-logo"><span class="brand-text">희망이음 회계 수기 입력 자동화 시스템 개발 제안</span></div><div class="section">03 · 업무 흐름</div>
     <span class="eyebrow reveal">담당자가 실제로 보는 처리 순서</span><h2 class="title reveal" style="--d:90ms">업로드부터 반영 확인까지<br><span class="accent">한 건씩 추적합니다</span></h2>
     <div class="flow">
       <div class="flow-step reveal"><span class="dot">01</span><h3>업로드</h3><p>기관과 은행 파일 선택</p></div>
@@ -124,7 +141,7 @@ body.presenter-mode #speaker-panel .speaker-timer{font-size:26px}
   </section>
 
   <section class="slide" aria-label="은행 엑셀 표준화">
-    <div class="brand"><img src="assets/wishket.png" alt="wishket" class="brand-logo"></div><div class="section">04 · 엑셀 표준화</div>
+    <div class="brand" role="button" tabindex="0" title="첫 장으로 이동" aria-label="첫 장으로 이동"><img src="assets/wishket.png" alt="wishket" class="brand-logo"><span class="brand-text">희망이음 회계 수기 입력 자동화 시스템 개발 제안</span></div><div class="section">04 · 엑셀 표준화</div>
     <span class="eyebrow reveal">은행별 엑셀 양식 처리</span><h2 class="title reveal" style="--d:90ms">열 이름이 달라도<br><span class="accent">같은 거래 구조</span>로 변환</h2>
     <div class="ledger-visual">
       <div class="sheet reveal" style="--d:100ms"><div class="sheet-head">은행 A <span>원본 거래내역</span></div><table><thead><tr><th>거래일</th><th>입금</th><th>출금</th><th>적요</th></tr></thead><tbody><tr><td>09.03</td><td>100,000</td><td>–</td><td>이용료</td></tr><tr><td>09.06</td><td>–</td><td>35,000</td><td>소모품</td></tr><tr><td>09.11</td><td>80,000</td><td>–</td><td>후원금</td></tr><tr><td>09.15</td><td>–</td><td>12,000</td><td>수수료</td></tr></tbody></table></div>
@@ -136,7 +153,7 @@ body.presenter-mode #speaker-panel .speaker-timer{font-size:26px}
   </section>
 
   <section class="slide" aria-label="엑셀 업로드 개인정보 가명 표시">
-    <div class="brand"><img src="assets/wishket.png" alt="wishket" class="brand-logo"></div><div class="section">05 · 개인정보 보호</div>
+    <div class="brand" role="button" tabindex="0" title="첫 장으로 이동" aria-label="첫 장으로 이동"><img src="assets/wishket.png" alt="wishket" class="brand-logo"><span class="brand-text">희망이음 회계 수기 입력 자동화 시스템 개발 제안</span></div><div class="section">05 · 개인정보 보호</div>
     <span class="eyebrow reveal">엑셀 업로드 후 제공할 가명 처리 화면</span><h2 class="title reveal" style="--d:90ms">이름은 가명으로,<br><span class="accent">전화번호는 중간자리를 가려서</span></h2>
     <div class="privacy-stage">
       <div class="privacy-panel reveal" style="--d:150ms"><div class="privacy-head">업로드 원본 <small>권한 있는 담당자만 접근</small></div><div class="privacy-row"><span>김민수</span><span>010-2578-1234</span></div><div class="privacy-row"><span>이수진</span><span>010-8251-5678</span></div><div class="privacy-row"><span>김민수</span><span>010-2578-1234</span></div></div>
@@ -148,7 +165,7 @@ body.presenter-mode #speaker-panel .speaker-timer{font-size:26px}
   </section>
 
   <section class="slide" aria-label="자동 분류 기준">
-    <div class="brand"><img src="assets/wishket.png" alt="wishket" class="brand-logo"></div><div class="section">06 · 자동 분류</div>
+    <div class="brand" role="button" tabindex="0" title="첫 장으로 이동" aria-label="첫 장으로 이동"><img src="assets/wishket.png" alt="wishket" class="brand-logo"><span class="brand-text">희망이음 회계 수기 입력 자동화 시스템 개발 제안</span></div><div class="section">06 · 자동 분류</div>
     <span class="eyebrow reveal">설명 가능한 규칙부터 적용</span><h2 class="title reveal" style="--d:90ms">분류 결과와 함께<br><span class="accent">근거를 보여줍니다</span></h2>
     <div class="rule-visual">
       <div class="rule-list">
@@ -163,7 +180,7 @@ body.presenter-mode #speaker-panel .speaker-timer{font-size:26px}
   </section>
 
   <section class="slide" aria-label="담당자 검토와 이력">
-    <div class="brand"><img src="assets/wishket.png" alt="wishket" class="brand-logo"></div><div class="section">07 · 검토와 확정</div>
+    <div class="brand" role="button" tabindex="0" title="첫 장으로 이동" aria-label="첫 장으로 이동"><img src="assets/wishket.png" alt="wishket" class="brand-logo"><span class="brand-text">희망이음 회계 수기 입력 자동화 시스템 개발 제안</span></div><div class="section">07 · 검토와 확정</div>
     <span class="eyebrow reveal">예외에 시간을 쓰는 검토 화면</span><h2 class="title reveal" style="--d:90ms">담당자가 바꾼 판단도<br><span class="accent">기록에 남깁니다</span></h2>
     <div class="review">
       <div class="review-board reveal" style="--d:160ms"><div class="review-header"><b>2026년 9월 거래 검토</b><span>기관 A · 은행 A</span></div><div class="review-headline"><span>원본 적요</span><span>분류 후보</span><span>판정 근거</span><span>상태</span></div><div class="review-row"><span>이용료 9월</span><span>이용료 수입</span><span>기관 규칙 R01</span><span class="state">일치</span></div><div class="review-row on"><span>홍길동 입금</span><span>미분류</span><span>규칙 없음</span><span class="state">검토 필요</span></div><div class="review-row"><span>소모품 구입</span><span>소모품비</span><span>거래처 규칙 R02</span><span class="state">일치</span></div><div class="review-row on"><span>이체 100,000</span><span>중복 후보</span><span>기간 겹침</span><span class="state">검토 필요</span></div></div>
@@ -173,7 +190,7 @@ body.presenter-mode #speaker-panel .speaker-timer{font-size:26px}
   </section>
 
   <section class="slide" aria-label="희망이음 연동 방식">
-    <div class="brand"><img src="assets/wishket.png" alt="wishket" class="brand-logo"></div><div class="section">08 · 희망이음 연동</div>
+    <div class="brand" role="button" tabindex="0" title="첫 장으로 이동" aria-label="첫 장으로 이동"><img src="assets/wishket.png" alt="wishket" class="brand-logo"><span class="brand-text">희망이음 회계 수기 입력 자동화 시스템 개발 제안</span></div><div class="section">08 · 희망이음 연동</div>
     <span class="eyebrow reveal">확인된 기능과 확인할 범위</span><h2 class="title reveal" style="--d:90ms">외부 연계는 확인했습니다.<br><span class="accent">목표 화면은 함께 검증합니다</span></h2>
     <div class="integrate">
       <div class="channel reveal" style="--d:170ms"><span class="pulse-point"></span><div class="confirmed">공식 매뉴얼에서 확인</div><h3>CS 연계</h3><p>외부 프로그램의 계정코드·예산·전표·원장 데이터가 희망이음의 CS연계현황에 표시됩니다.</p><div class="path">시군구보고에 필요한 정보 연계</div></div>
@@ -184,7 +201,7 @@ body.presenter-mode #speaker-panel .speaker-timer{font-size:26px}
   </section>
 
   <section class="slide" aria-label="기술 구성">
-    <div class="brand"><img src="assets/wishket.png" alt="wishket" class="brand-logo"></div><div class="section">09 · 기술 구성</div>
+    <div class="brand" role="button" tabindex="0" title="첫 장으로 이동" aria-label="첫 장으로 이동"><img src="assets/wishket.png" alt="wishket" class="brand-logo"><span class="brand-text">희망이음 회계 수기 입력 자동화 시스템 개발 제안</span></div><div class="section">09 · 기술 구성</div>
     <span class="eyebrow reveal">최초 제안의 기술 구성</span><h2 class="title reveal" style="--d:90ms">업무 화면과 변환 규칙,<br><span class="accent">이력을 분리해 관리</span></h2>
     <div class="architecture">
       <div class="arch-col reveal"><b>담당자 화면</b><div class="tech">Vue</div><p>업로드 상태와 분류 근거를 확인하고, 예외를 보정·확정합니다.</p><div class="example">기관별 권한 · 승인 이력</div></div><div class="arch-link"></div>
@@ -196,7 +213,7 @@ body.presenter-mode #speaker-panel .speaker-timer{font-size:26px}
   </section>
 
   <section class="slide" aria-label="50일 일정">
-    <div class="brand"><img src="assets/wishket.png" alt="wishket" class="brand-logo"></div><div class="section">10 · 수행 일정</div>
+    <div class="brand" role="button" tabindex="0" title="첫 장으로 이동" aria-label="첫 장으로 이동"><img src="assets/wishket.png" alt="wishket" class="brand-logo"><span class="brand-text">희망이음 회계 수기 입력 자동화 시스템 개발 제안</span></div><div class="section">10 · 수행 일정</div>
     <span class="eyebrow reveal">최초 제안과 같은 50일 계획</span><h2 class="title reveal" style="--d:90ms">연동 방식은 <span class="accent">첫 주에 판정</span>하고<br>단계별로 검수합니다</h2>
     <div class="timeline"><div class="timeline-grid">
       <div class="period reveal"><strong>1–7일</strong><h3>업무 분석</h3><p>은행 샘플·계정과목·ERP 화면·연동 권한 확인</p></div>
@@ -210,7 +227,7 @@ body.presenter-mode #speaker-panel .speaker-timer{font-size:26px}
   </section>
 
   <section class="slide" aria-label="완료 기준과 결과물">
-    <div class="brand"><img src="assets/wishket.png" alt="wishket" class="brand-logo"></div><div class="section">11 · 완료 기준</div>
+    <div class="brand" role="button" tabindex="0" title="첫 장으로 이동" aria-label="첫 장으로 이동"><img src="assets/wishket.png" alt="wishket" class="brand-logo"><span class="brand-text">희망이음 회계 수기 입력 자동화 시스템 개발 제안</span></div><div class="section">11 · 완료 기준</div>
     <span class="eyebrow reveal">실제 샘플로 확인할 납품 기준</span><h2 class="title reveal" style="--d:90ms">“자동화됐다”를<br><span class="accent">결과로 검수합니다</span></h2>
     <div class="criteria">
       <div class="criterion reveal"><span class="n">01</span><div><h3>파일 변환</h3><p>합의한 은행 샘플의 행수·입출금 합계가 원본과 일치</p></div></div>
@@ -224,7 +241,7 @@ body.presenter-mode #speaker-panel .speaker-timer{font-size:26px}
   </section>
 
   <section class="slide" aria-label="미팅에서 확인할 질문">
-    <div class="brand"><img src="assets/wishket.png" alt="wishket" class="brand-logo"></div><div class="section">12 · 확인 질문</div>
+    <div class="brand" role="button" tabindex="0" title="첫 장으로 이동" aria-label="첫 장으로 이동"><img src="assets/wishket.png" alt="wishket" class="brand-logo"><span class="brand-text">희망이음 회계 수기 입력 자동화 시스템 개발 제안</span></div><div class="section">12 · 확인 질문</div>
     <span class="eyebrow reveal">오늘 함께 정할 사항</span><h2 class="title reveal" style="--d:90ms">실제 한 건을 기준으로<br><span class="accent">범위를 확정하겠습니다</span></h2>
     <div class="ask-list">
       <div class="ask reveal">은행 양식과 개인정보 항목은 무엇이며, 샘플을 받을 수 있나요?</div>
@@ -242,13 +259,14 @@ body.presenter-mode #speaker-panel .speaker-timer{font-size:26px}
   <div id="nav"><span class="hint" id="nav-label">1 / 13</span><button id="presenter-launch" class="notes-launch" aria-label="발표자 창 열기">대사 P</button><button id="fullscreen-btn" class="notes-launch" aria-label="전체 화면 전환">전체화면 F</button><button id="prev" aria-label="이전 대사와 모션">‹</button><button id="next" aria-label="다음 대사와 모션">›</button></div>
   <div id="help" role="dialog" aria-modal="true" aria-label="발표 조작 도움말"><div class="help-box"><h2>대사에 맞춰 진행</h2><p><b>→ / Space / 클릭</b>다음 대사·모션</p><p><b>← / Backspace</b>이전 대사·모션</p><p><b>PageDown / PageUp</b>다음 / 이전 슬라이드</p><p><b>P / N</b>발표자 별도 창 / 화면 메모</p><p><b>R</b>현재 슬라이드 처음</p><p><b>Home / End</b>첫 장 / 마지막 장</p><p><b>F / M</b>전체 화면 / 모션 일시정지</p><p><b>?</b>도움말 열기·닫기</p><button id="close-help">닫기</button></div></div>
   <section class="slide" aria-label="감사합니다">
-    <div class="brand"><img src="assets/wishket.png" alt="wishket" class="brand-logo"></div><div class="section">13 · 마무리</div>
+    <div class="brand" role="button" tabindex="0" title="첫 장으로 이동" aria-label="첫 장으로 이동"><img src="assets/wishket.png" alt="wishket" class="brand-logo"><span class="brand-text">희망이음 회계 수기 입력 자동화 시스템 개발 제안</span></div><div class="section">13 · 마무리</div>
     <span class="eyebrow reveal">마무리</span><h2 class="title reveal" style="--d:90ms">감사합니다<span class="accent">.</span></h2>
     <p class="subtitle reveal" style="--d:220ms">오늘 정한 자료와 일정을 바탕으로<br>범위 확정과 연동 문의를 진행하겠습니다.</p>
     <div class="thanks-note reveal">다음 단계 — <strong>은행 양식 샘플 · 입력 화면 · 권한 확인</strong> 자료 수령 후 범위를 확정하고, 희망이음 운영기관에 연동 방식을 문의합니다.</div>
     <div class="page">14 / 14</div>
   </section>
 </main>
+<nav id="slide-nav" aria-label="슬라이드 목록"><div class="edge"></div><ol id="slide-list"></ol></nav>
 <!-- SPEAKER PANEL START -->
 <aside id="speaker-panel" aria-label="발표자 대사" hidden>
  <div class="speaker-top"><span id="speaker-status">발표자 메모 · 화면 공유 중에는 P로 별도 창을 여세요.</span><span class="speaker-timer-wrap"><button id="speaker-timer" class="speaker-timer" title="경과 시간 · 클릭: 일시정지/재개 · 더블클릭: 초기화">00:00</button><button id="close-notes" aria-label="메모 닫기">닫기</button></div>
@@ -261,6 +279,10 @@ body.presenter-mode #speaker-panel .speaker-timer{font-size:26px}
  <p class="speaker-help">지금 보이는 대사를 말한 뒤 → 또는 Space를 누르면 다음 모션과 대사가 함께 나타납니다. PageDown / PageUp은 장 단위 이동, R은 이 장 처음입니다. 자동 음성 인식은 사용하지 않습니다.</p>
 </aside>
 <!-- SPEAKER PANEL END -->
+
+
+
+
 
 
 
@@ -304,6 +326,12 @@ slides.forEach((slide,i)=>{
  cueTargets.push(targets);
  const option=document.createElement('option');option.value=String(i);option.textContent=`${i+1}. ${narration[i].title}`;
  document.getElementById('slide-picker').append(option);
+ const item=document.createElement('li');
+ const btn=document.createElement('button');
+ btn.innerHTML=`<span class="num">${String(i+1).padStart(2,'0')}</span>${narration[i].title}`;
+ btn.addEventListener('click',e=>{e.stopPropagation();dispatch('jump',i);});
+ item.append(btn);
+ document.getElementById('slide-list').append(item);
 });
 function fit(){document.documentElement.style.setProperty('--scale',String(Math.min(innerWidth/1600,innerHeight/900)));}
 function animateCounters(el){
@@ -364,6 +392,7 @@ function render(){
  slides[current].style.setProperty('--flow-progress',String(Math.max(0,Math.min(1,(step-1)/5))));
  slides[current].style.setProperty('--timeline-progress',String(Math.max(0,Math.min(1,(step-1)/4))));
  progress.style.width=((current+(step+1)/narration[current].cues.length)/slides.length*100)+'%';
+ document.querySelectorAll('#slide-list button').forEach((b,bi)=>b.classList.toggle('current',bi===current));
  navLabel.textContent=`${current+1} / ${slides.length} · 대사 ${step+1}/${narration[current].cues.length}`;
  document.getElementById('prev').disabled=current===0&&step===0;
  document.getElementById('next').disabled=current===slides.length-1&&step===narration[current].cues.length-1;
@@ -410,7 +439,11 @@ document.getElementById('popout-notes').addEventListener('click',()=>{openPresen
 document.getElementById('slide-picker').addEventListener('change',e=>dispatch('jump',Number(e.target.value)));
 document.getElementById('close-help').addEventListener('click',toggleHelp);
 help.addEventListener('click',e=>{if(e.target===help)toggleHelp();});
-deck.addEventListener('click',e=>{if(e.target.closest('#nav,#help')||performance.now()<suppressClickUntil)return;dispatch('next');});
+document.querySelectorAll('.brand').forEach(b=>{
+ b.addEventListener('click',e=>{e.stopPropagation();dispatch('home');});
+ b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();dispatch('home');}});
+});
+deck.addEventListener('click',e=>{if(e.target.closest('#nav,#help,.brand')||performance.now()<suppressClickUntil)return;dispatch('next');});
 addEventListener('keydown',e=>{
  if(e.target.closest('select,input,textarea')||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
  if(help.style.display==='flex'){if(e.key==='Escape'||e.key==='?')toggleHelp();return;}
