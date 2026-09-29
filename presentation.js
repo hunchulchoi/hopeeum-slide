@@ -40,6 +40,23 @@ function animateCounters(el){
   requestAnimationFrame(frame);
  });
 }
+const timerEl=document.getElementById('speaker-timer');
+let timerStart=null,timerElapsed=0,timerRunning=false;
+function timerTick(){
+ if(!timerRunning)return;
+ timerElapsed=Date.now()-timerStart;
+ const total=Math.floor(timerElapsed/1000),h=Math.floor(total/3600),m=String(Math.floor(total%3600/60)).padStart(2,'0'),sec=String(total%60).padStart(2,'0');
+ timerEl.textContent=(h?h+':':'')+m+':'+sec;
+}
+function timerSetRunning(on){
+ if(on&&!timerRunning){timerRunning=true;timerStart=Date.now()-timerElapsed;}
+ else if(!on&&timerRunning){timerRunning=false;timerElapsed=Date.now()-timerStart;}
+ timerEl.classList.toggle('paused',!timerRunning);
+}
+function timerAutoStart(){if(!timerRunning&&!timerElapsed)timerSetRunning(true);}
+setInterval(timerTick,500);
+timerEl.addEventListener('click',()=>timerSetRunning(!timerRunning));
+timerEl.addEventListener('dblclick',()=>{timerRunning=false;timerElapsed=0;timerSetRunning(true);});
 function updateNotes(){
  const data=narration[current],cue=data.cues[step];
  document.getElementById('speaker-title').textContent=`${current+1}. ${data.title}`;
@@ -88,6 +105,7 @@ function runAction(action,value){
  else if(action==='jump'&&Number.isInteger(value))setPosition(value);
 }
 function dispatch(action,value){
+ if(['next','next-slide'].includes(action))timerAutoStart();
  if(isPresenter&&window.opener&&!window.opener.closed){window.opener.postMessage({type:'hope-slides-action',action,value},'*');}
  else runAction(action,value);
 }

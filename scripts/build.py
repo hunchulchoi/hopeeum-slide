@@ -10,7 +10,7 @@ if '<style id="cue-styles">' in page:page=re.sub(r'<style id="cue-styles">.*?</s
 else:page=page.replace('</head>',style+'\n</head>')
 panel='''<!-- SPEAKER PANEL START -->
 <aside id="speaker-panel" aria-label="발표자 대사" hidden>
- <div class="speaker-top"><span id="speaker-status">발표자 메모 · 화면 공유 중에는 P로 별도 창을 여세요.</span><button id="close-notes" aria-label="메모 닫기">닫기</button></div>
+ <div class="speaker-top"><span id="speaker-status">발표자 메모 · 화면 공유 중에는 P로 별도 창을 여세요.</span><span class="speaker-timer-wrap"><button id="speaker-timer" class="speaker-timer" title="경과 시간 · 클릭: 일시정지/재개 · 더블클릭: 초기화">00:00</button><button id="close-notes" aria-label="메모 닫기">닫기</button></div>
  <select id="slide-picker" aria-label="슬라이드 선택"></select>
  <h2 id="speaker-title"></h2><div class="speaker-meta" id="speaker-meta"></div>
  <h3 id="cue-label"></h3><p id="cue-speech" aria-live="polite"></p>

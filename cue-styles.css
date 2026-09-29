@@ -27,3 +27,7 @@ body.pause-motion .slide [data-cue]{transition:none!important}
 #speaker-panel details p{font-size:17px}#speaker-panel summary{cursor:pointer;color:#d5ed82}
 body.presenter-mode{overflow:auto}body.presenter-mode #deck{display:none}body.presenter-mode #speaker-panel{position:relative;inset:auto;width:min(920px,calc(100% - 40px));margin:20px auto;min-height:calc(100vh - 40px);box-shadow:none}body.presenter-mode #speaker-panel p{font-size:26px}body.presenter-mode #speaker-panel .speaker-meta,body.presenter-mode #speaker-panel .speaker-next,body.presenter-mode #speaker-panel .speaker-help{font-size:17px}body.presenter-mode #speaker-panel details p{font-size:20px}body.presenter-mode #close-notes,body.presenter-mode #popout-notes{display:none}
 @media(prefers-reduced-motion:reduce){.slide [data-cue],.flow::before,.flow::after,.active .timeline::after{transition:none!important}}
+#speaker-panel .speaker-timer-wrap{display:flex;gap:8px;align-items:center;margin-left:auto}
+#speaker-panel .speaker-timer{font-variant-numeric:tabular-nums;font-size:20px;font-weight:700;color:#d5ed82;min-width:88px;text-align:center;letter-spacing:.5px}
+#speaker-panel .speaker-timer.paused{color:#a3bdc3}
+body.presenter-mode #speaker-panel .speaker-timer{font-size:26px}
