@@ -1,12 +1,12 @@
 # 희망이음 회계 자동화 제안 발표
 
-`index.html`을 브라우저에서 열면 됩니다. 외부 라이브러리나 서버 없이 실행하는 14장 슬라이드입니다.
+`index.html`을 브라우저에서 열면 됩니다. 외부 라이브러리나 서버 없이 실행하는 13장 슬라이드입니다.
 
 [Plane 전체 대사·모션 큐시트](https://plane.devfor.link/zodiac/projects/10fd2550-a12c-46ff-99e3-499de912bd3a/pages/508609bd-4fae-4844-9216-7e08d85d1433)
 
 ## 발표 조작
 
-대사 한 문단을 말한 뒤 다음 키를 누릅니다. 79개 대사 구간마다 관련 화면 요소가 추가로 나타납니다. 음성 인식이나 자동 시간 전환은 사용하지 않습니다.
+대사 한 문단을 말한 뒤 다음 키를 누릅니다. 71개 대사 구간마다 관련 화면 요소가 추가로 나타납니다. 음성 인식이나 자동 시간 전환은 사용하지 않습니다.
 
 | 조작 | 동작 |
 | --- | --- |
@@ -27,7 +27,7 @@
 
 ## 대사 수정
 
-- `narration.json`: 14장 대사, 화면 요소 연결, 예상 Q&A의 원본
+- `narration.json`: 13장 대사, 화면 요소 연결, 예상 Q&A의 원본
 - `presentation.js`: 클릭 단위 진행과 발표자 창 동기화
 - `cue-styles.css`: 대사에 맞춘 노출·모션 스타일
 - `speaker-notes.md`: 읽기용 전체 대본
@@ -44,3 +44,7 @@
 - 필수 환경변수 없음. `TRAEFIK_NETWORK`만 선택적으로 재정의 가능
 - 로컬 실행: `docker compose up -d --build`
 - Portainer 배포 시: Git 리포 지정 후 Environment variables 없이 스택 생성
+
+## 보류한 장표
+
+미팅 확인 질문 장표는 현재 발표에서 제외했습니다. 원본 화면과 대사는 `archive/meeting-questions.html`, `archive/meeting-questions.narration.json`에 보관합니다.
