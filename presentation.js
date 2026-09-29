@@ -121,6 +121,7 @@ function toggleMotion(){document.body.classList.toggle('pause-motion');}
 document.getElementById('next').addEventListener('click',()=>dispatch('next'));
 document.getElementById('prev').addEventListener('click',()=>dispatch('prev'));
 document.getElementById('presenter-launch').addEventListener('click',openPresenter);
+document.getElementById('fullscreen-btn').addEventListener('click',toggleFullscreen);
 document.getElementById('notes-next').addEventListener('click',()=>dispatch('next'));
 document.getElementById('notes-prev').addEventListener('click',()=>dispatch('prev'));
 document.getElementById('notes-restart').addEventListener('click',()=>dispatch('restart'));

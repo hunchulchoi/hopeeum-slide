@@ -29,6 +29,7 @@ page=page.replace('</body>',runtime+'\n</body>')
 page=re.sub(r'<div id="motion-state">.*?</div>','<div id="motion-state">→ / SPACE · 다음 대사·모션　PgDn · 다음 장　P · 발표자 창　N · 메모　? · 도움말</div>',page)
 page=page.replace('aria-label="이전 슬라이드"','aria-label="이전 대사와 모션"').replace('aria-label="다음 슬라이드"','aria-label="다음 대사와 모션"')
 if 'id="presenter-launch"' not in page:page=page.replace('<button id="prev"','<button id="presenter-launch" class="notes-launch" aria-label="발표자 창 열기">대사 P</button><button id="prev"')
+if 'id="fullscreen-btn"' not in page:page=page.replace('<button id="prev"','<button id="fullscreen-btn" class="notes-launch" aria-label="전체 화면 전환">전체화면 F</button><button id="prev"')
 helptext='''<div class="help-box"><h2>대사에 맞춰 진행</h2><p><b>→ / Space / 클릭</b>다음 대사·모션</p><p><b>← / Backspace</b>이전 대사·모션</p><p><b>PageDown / PageUp</b>다음 / 이전 슬라이드</p><p><b>P / N</b>발표자 별도 창 / 화면 메모</p><p><b>R</b>현재 슬라이드 처음</p><p><b>Home / End</b>첫 장 / 마지막 장</p><p><b>F / M</b>전체 화면 / 모션 일시정지</p><p><b>?</b>도움말 열기·닫기</p><button id="close-help">닫기</button></div>'''
 page=re.sub(r'<div class="help-box">.*?<button id="close-help">닫기</button></div>',lambda _:helptext,page,flags=re.S)
 (ROOT/'index.html').write_text(page)

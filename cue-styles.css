@@ -33,3 +33,11 @@ body.presenter-mode{overflow:auto}body.presenter-mode #deck{display:none}body.pr
 body.presenter-mode #speaker-panel .speaker-timer{font-size:26px}
 .thanks-note{margin-top:60px;padding:22px 28px;border-left:3px solid var(--cyan);background:rgba(105,236,215,.06);font-size:23px;line-height:1.6;color:#c9dddf;letter-spacing:-.02em}
 .thanks-note strong{color:var(--cyan)}
+
+:fullscreen #motion-state{display:none}
+:fullscreen #nav{opacity:0;transition:opacity .25s}
+:fullscreen #nav:hover,:fullscreen #nav:focus-within{opacity:1}
+:-webkit-full-screen #motion-state{display:none}
+:-webkit-full-screen #nav{opacity:0;transition:opacity .25s}
+:-webkit-full-screen #nav:hover,:-webkit-full-screen #nav:focus-within{opacity:1}
+.brand .brand-logo{height:42px;display:block;background:#fff;padding:6px 10px;border-radius:10px;box-shadow:0 2px 12px #0006}

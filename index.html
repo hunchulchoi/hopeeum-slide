@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07121f">
-  <title>희망이음 회계 입력 자동화 | 제안 설명</title>
+  <title>희망이음 회계 수기 입력 자동화 시스템 개발 제안</title>
   <style>
     :root{--ink:#eaf4f4;--muted:#9cb5bc;--line:rgba(196,232,230,.18);--cyan:#69ecd7;--blue:#77afff;--lime:#d5ed82;--amber:#ffcf8a;--red:#ff8c8c;--bg:#07121f;--bg2:#0b2030;--scale:1}
     *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#040b14;color:var(--ink);font-family:Apple SD Gothic Neo,Pretendard,Noto Sans KR,Malgun Gothic,system-ui,sans-serif;-webkit-font-smoothing:antialiased}button{font:inherit}button:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}#deck{position:absolute;left:50%;top:50%;width:1600px;height:900px;overflow:hidden;transform:translate(-50%,-50%) scale(var(--scale));transform-origin:center;background:var(--bg);box-shadow:0 40px 120px #000a;isolation:isolate}.slide{position:absolute;inset:0;padding:86px 106px 96px;overflow:hidden;background:radial-gradient(circle at 75% 20%,rgba(23,83,103,.29),transparent 39%),linear-gradient(137deg,#07121f,#0a1c2a 58%,#081625);opacity:0;visibility:hidden;transform:translateX(90px) scale(.985);transition:opacity .7s ease,transform .8s cubic-bezier(.16,.84,.25,1),visibility 0s .8s}.slide.active{opacity:1;visibility:visible;transform:none;transition-delay:0s}.slide::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(169,231,232,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(169,231,232,.045) 1px,transparent 1px);background-size:80px 80px;mask-image:linear-gradient(90deg,transparent 5%,#000 64%);pointer-events:none}.slide::after{content:"";position:absolute;z-index:-1;right:-180px;top:-310px;width:850px;height:850px;border:1px solid rgba(105,236,215,.1);border-radius:50%;box-shadow:0 0 0 95px rgba(105,236,215,.016),0 0 0 190px rgba(105,236,215,.01);pointer-events:none}.slide.active::after{animation:orb 18s linear infinite}.brand{position:absolute;left:106px;top:42px;font-size:17px;font-weight:800;letter-spacing:.22em;color:#d8f8f2}.brand small{font-weight:600;color:var(--muted);letter-spacing:.14em;margin-left:20px}.section{position:absolute;right:108px;top:43px;font-size:16px;letter-spacing:.14em;color:var(--muted)}.eyebrow{display:block;font-size:18px;letter-spacing:.16em;font-weight:800;color:var(--cyan);margin-bottom:20px}.title{font-size:72px;line-height:1.16;letter-spacing:-.055em;font-weight:800;margin:0;word-break:keep-all}.title .accent{color:var(--cyan)}.subtitle{font-size:27px;line-height:1.55;letter-spacing:-.025em;color:var(--muted);margin:26px 0 0;word-break:keep-all}.source{position:absolute;left:106px;bottom:76px;right:270px;font-size:15px;color:#8fa9af;line-height:1.4}.page{position:absolute;right:108px;bottom:76px;font-size:18px;letter-spacing:.1em;color:var(--muted)}.rule{width:100%;height:1px;background:var(--line);margin:32px 0}.em{color:var(--cyan)}.amber{color:var(--amber)}.lime{color:var(--lime)}.red{color:var(--red)}.muted{color:var(--muted)}.kicker{font-size:22px;color:var(--cyan);font-weight:700;letter-spacing:-.02em}.big{font-size:45px;line-height:1.27;font-weight:700;letter-spacing:-.04em;word-break:keep-all}.copy{font-size:25px;line-height:1.57;color:#c9dddf;letter-spacing:-.025em;word-break:keep-all}.tiny{font-size:18px;line-height:1.5;color:var(--muted)}.thin{font-weight:400}.stroke{color:transparent;-webkit-text-stroke:1px rgba(190,231,233,.4)}.reveal{opacity:0;transform:translateY(24px)}.active .reveal{animation:rise .75s cubic-bezier(.16,.84,.25,1) forwards;animation-delay:var(--d,0ms)}.glow{filter:drop-shadow(0 0 20px rgba(105,236,215,.25))}.measure{font-variant-numeric:tabular-nums}.tag{display:inline-block;padding:8px 14px;border:1px solid rgba(105,236,215,.42);border-radius:2px;color:var(--cyan);font-weight:750;font-size:17px;letter-spacing:.03em}.hairline{border-top:1px solid var(--line)}
@@ -63,14 +63,22 @@ body.presenter-mode{overflow:auto}body.presenter-mode #deck{display:none}body.pr
 body.presenter-mode #speaker-panel .speaker-timer{font-size:26px}
 .thanks-note{margin-top:60px;padding:22px 28px;border-left:3px solid var(--cyan);background:rgba(105,236,215,.06);font-size:23px;line-height:1.6;color:#c9dddf;letter-spacing:-.02em}
 .thanks-note strong{color:var(--cyan)}
+
+:fullscreen #motion-state{display:none}
+:fullscreen #nav{opacity:0;transition:opacity .25s}
+:fullscreen #nav:hover,:fullscreen #nav:focus-within{opacity:1}
+:-webkit-full-screen #motion-state{display:none}
+:-webkit-full-screen #nav{opacity:0;transition:opacity .25s}
+:-webkit-full-screen #nav:hover,:-webkit-full-screen #nav:focus-within{opacity:1}
+.brand .brand-logo{height:42px;display:block;background:#fff;padding:6px 10px;border-radius:10px;box-shadow:0 2px 12px #0006}
 </style>
 </head>
 <body>
-<main id="deck" aria-label="희망이음 회계 입력 자동화 제안 슬라이드">
+<main id="deck" aria-label="희망이음 회계 수기 입력 자동화 시스템 개발 제안 슬라이드">
   <section class="slide cover active" aria-label="표지">
-    <div class="brand">NETTLICA <small>PROJECT PROPOSAL</small></div><div class="section">2026.09.28</div>
+    <div class="brand"><img src="assets/wishket.png" alt="wishket" class="brand-logo"></div><div class="section">2026.09.28</div>
     <div class="ring"></div><div class="beam"></div>
-    <span class="eyebrow reveal" style="position:absolute;left:112px;top:205px">희망이음 회계 입력 자동화 제안</span>
+    <span class="eyebrow reveal" style="position:absolute;left:112px;top:205px">희망이음 회계 수기 입력 자동화 시스템 개발 제안</span>
     <h1 class="title reveal" style="--d:120ms">은행 거래내역을<br><span class="accent">검토 가능한 전표</span>로</h1>
     <p class="subtitle reveal" style="--d:350ms">서로 다른 엑셀 양식부터 분류, 담당자 확정, 희망이음 반영까지</p>
     <div class="meta reveal" style="--d:520ms"><span>제안 금액 7,000,000원</span><span>수행 기간 50일</span></div>
@@ -78,7 +86,7 @@ body.presenter-mode #speaker-panel .speaker-timer{font-size:26px}
   </section>
 
   <section class="slide" aria-label="관련 수행 경험">
-    <div class="brand">NETTLICA <small>PROPOSAL</small></div><div class="section">01 · 수행 경험</div>
+    <div class="brand"><img src="assets/wishket.png" alt="wishket" class="brand-logo"></div><div class="section">01 · 수행 경험</div>
     <span class="eyebrow reveal">관련 운영·연동 경험</span>
     <h2 class="title reveal" style="--d:90ms">민감한 데이터와<br><span class="accent">대량 거래 처리 경험</span></h2>
     <div class="credentials">
@@ -91,7 +99,7 @@ body.presenter-mode #speaker-panel .speaker-timer{font-size:26px}
   </section>
 
   <section class="slide" aria-label="현재 업무와 목표">
-    <div class="brand">NETTLICA <small>PROPOSAL</small></div><div class="section">02 · 업무 이해</div>
+    <div class="brand"><img src="assets/wishket.png" alt="wishket" class="brand-logo"></div><div class="section">02 · 업무 이해</div>
     <span class="eyebrow reveal">현재 업무와 목표</span><h2 class="title reveal" style="--d:90ms">입력 전에 필요한 판단을<br><span class="accent">화면에 드러냅니다</span></h2>
     <div class="split">
       <div class="col reveal" style="--d:160ms"><div class="large-quote">은행마다 파일이 다르고,<br>기관마다 <span class="amber">분류 기준</span>이 다릅니다.</div><p class="copy" style="margin-top:35px">한 행을 옮겨 적는 일보다 어떤 수입·지출 항목인지 판단하고 확인하는 데 시간이 듭니다.</p></div>
@@ -101,7 +109,7 @@ body.presenter-mode #speaker-panel .speaker-timer{font-size:26px}
   </section>
 
   <section class="slide" aria-label="제안 업무 흐름">
-    <div class="brand">NETTLICA <small>PROPOSAL</small></div><div class="section">03 · 업무 흐름</div>
+    <div class="brand"><img src="assets/wishket.png" alt="wishket" class="brand-logo"></div><div class="section">03 · 업무 흐름</div>
     <span class="eyebrow reveal">담당자가 실제로 보는 처리 순서</span><h2 class="title reveal" style="--d:90ms">업로드부터 반영 확인까지<br><span class="accent">한 건씩 추적합니다</span></h2>
     <div class="flow">
       <div class="flow-step reveal"><span class="dot">01</span><h3>업로드</h3><p>기관과 은행 파일 선택</p></div>
@@ -116,7 +124,7 @@ body.presenter-mode #speaker-panel .speaker-timer{font-size:26px}
   </section>
 
   <section class="slide" aria-label="은행 엑셀 표준화">
-    <div class="brand">NETTLICA <small>PROPOSAL</small></div><div class="section">04 · 엑셀 표준화</div>
+    <div class="brand"><img src="assets/wishket.png" alt="wishket" class="brand-logo"></div><div class="section">04 · 엑셀 표준화</div>
     <span class="eyebrow reveal">은행별 엑셀 양식 처리</span><h2 class="title reveal" style="--d:90ms">열 이름이 달라도<br><span class="accent">같은 거래 구조</span>로 변환</h2>
     <div class="ledger-visual">
       <div class="sheet reveal" style="--d:100ms"><div class="sheet-head">은행 A <span>원본 거래내역</span></div><table><thead><tr><th>거래일</th><th>입금</th><th>출금</th><th>적요</th></tr></thead><tbody><tr><td>09.03</td><td>100,000</td><td>–</td><td>이용료</td></tr><tr><td>09.06</td><td>–</td><td>35,000</td><td>소모품</td></tr><tr><td>09.11</td><td>80,000</td><td>–</td><td>후원금</td></tr><tr><td>09.15</td><td>–</td><td>12,000</td><td>수수료</td></tr></tbody></table></div>
@@ -128,7 +136,7 @@ body.presenter-mode #speaker-panel .speaker-timer{font-size:26px}
   </section>
 
   <section class="slide" aria-label="엑셀 업로드 개인정보 가명 표시">
-    <div class="brand">NETTLICA <small>PROPOSAL</small></div><div class="section">05 · 개인정보 보호</div>
+    <div class="brand"><img src="assets/wishket.png" alt="wishket" class="brand-logo"></div><div class="section">05 · 개인정보 보호</div>
     <span class="eyebrow reveal">엑셀 업로드 후 제공할 가명 처리 화면</span><h2 class="title reveal" style="--d:90ms">이름은 가명으로,<br><span class="accent">전화번호는 중간자리를 가려서</span></h2>
     <div class="privacy-stage">
       <div class="privacy-panel reveal" style="--d:150ms"><div class="privacy-head">업로드 원본 <small>권한 있는 담당자만 접근</small></div><div class="privacy-row"><span>김민수</span><span>010-2578-1234</span></div><div class="privacy-row"><span>이수진</span><span>010-8251-5678</span></div><div class="privacy-row"><span>김민수</span><span>010-2578-1234</span></div></div>
@@ -140,7 +148,7 @@ body.presenter-mode #speaker-panel .speaker-timer{font-size:26px}
   </section>
 
   <section class="slide" aria-label="자동 분류 기준">
-    <div class="brand">NETTLICA <small>PROPOSAL</small></div><div class="section">06 · 자동 분류</div>
+    <div class="brand"><img src="assets/wishket.png" alt="wishket" class="brand-logo"></div><div class="section">06 · 자동 분류</div>
     <span class="eyebrow reveal">설명 가능한 규칙부터 적용</span><h2 class="title reveal" style="--d:90ms">분류 결과와 함께<br><span class="accent">근거를 보여줍니다</span></h2>
     <div class="rule-visual">
       <div class="rule-list">
@@ -155,7 +163,7 @@ body.presenter-mode #speaker-panel .speaker-timer{font-size:26px}
   </section>
 
   <section class="slide" aria-label="담당자 검토와 이력">
-    <div class="brand">NETTLICA <small>PROPOSAL</small></div><div class="section">07 · 검토와 확정</div>
+    <div class="brand"><img src="assets/wishket.png" alt="wishket" class="brand-logo"></div><div class="section">07 · 검토와 확정</div>
     <span class="eyebrow reveal">예외에 시간을 쓰는 검토 화면</span><h2 class="title reveal" style="--d:90ms">담당자가 바꾼 판단도<br><span class="accent">기록에 남깁니다</span></h2>
     <div class="review">
       <div class="review-board reveal" style="--d:160ms"><div class="review-header"><b>2026년 9월 거래 검토</b><span>기관 A · 은행 A</span></div><div class="review-headline"><span>원본 적요</span><span>분류 후보</span><span>판정 근거</span><span>상태</span></div><div class="review-row"><span>이용료 9월</span><span>이용료 수입</span><span>기관 규칙 R01</span><span class="state">일치</span></div><div class="review-row on"><span>홍길동 입금</span><span>미분류</span><span>규칙 없음</span><span class="state">검토 필요</span></div><div class="review-row"><span>소모품 구입</span><span>소모품비</span><span>거래처 규칙 R02</span><span class="state">일치</span></div><div class="review-row on"><span>이체 100,000</span><span>중복 후보</span><span>기간 겹침</span><span class="state">검토 필요</span></div></div>
@@ -165,7 +173,7 @@ body.presenter-mode #speaker-panel .speaker-timer{font-size:26px}
   </section>
 
   <section class="slide" aria-label="희망이음 연동 방식">
-    <div class="brand">NETTLICA <small>PROPOSAL</small></div><div class="section">08 · 희망이음 연동</div>
+    <div class="brand"><img src="assets/wishket.png" alt="wishket" class="brand-logo"></div><div class="section">08 · 희망이음 연동</div>
     <span class="eyebrow reveal">확인된 기능과 확인할 범위</span><h2 class="title reveal" style="--d:90ms">외부 연계는 확인했습니다.<br><span class="accent">목표 화면은 함께 검증합니다</span></h2>
     <div class="integrate">
       <div class="channel reveal" style="--d:170ms"><span class="pulse-point"></span><div class="confirmed">공식 매뉴얼에서 확인</div><h3>CS 연계</h3><p>외부 프로그램의 계정코드·예산·전표·원장 데이터가 희망이음의 CS연계현황에 표시됩니다.</p><div class="path">시군구보고에 필요한 정보 연계</div></div>
@@ -176,7 +184,7 @@ body.presenter-mode #speaker-panel .speaker-timer{font-size:26px}
   </section>
 
   <section class="slide" aria-label="기술 구성">
-    <div class="brand">NETTLICA <small>PROPOSAL</small></div><div class="section">09 · 기술 구성</div>
+    <div class="brand"><img src="assets/wishket.png" alt="wishket" class="brand-logo"></div><div class="section">09 · 기술 구성</div>
     <span class="eyebrow reveal">최초 제안의 기술 구성</span><h2 class="title reveal" style="--d:90ms">업무 화면과 변환 규칙,<br><span class="accent">이력을 분리해 관리</span></h2>
     <div class="architecture">
       <div class="arch-col reveal"><b>담당자 화면</b><div class="tech">Vue</div><p>업로드 상태와 분류 근거를 확인하고, 예외를 보정·확정합니다.</p><div class="example">기관별 권한 · 승인 이력</div></div><div class="arch-link"></div>
@@ -188,7 +196,7 @@ body.presenter-mode #speaker-panel .speaker-timer{font-size:26px}
   </section>
 
   <section class="slide" aria-label="50일 일정">
-    <div class="brand">NETTLICA <small>PROPOSAL</small></div><div class="section">10 · 수행 일정</div>
+    <div class="brand"><img src="assets/wishket.png" alt="wishket" class="brand-logo"></div><div class="section">10 · 수행 일정</div>
     <span class="eyebrow reveal">최초 제안과 같은 50일 계획</span><h2 class="title reveal" style="--d:90ms">연동 방식은 <span class="accent">첫 주에 판정</span>하고<br>단계별로 검수합니다</h2>
     <div class="timeline"><div class="timeline-grid">
       <div class="period reveal"><strong>1–7일</strong><h3>업무 분석</h3><p>은행 샘플·계정과목·ERP 화면·연동 권한 확인</p></div>
@@ -202,7 +210,7 @@ body.presenter-mode #speaker-panel .speaker-timer{font-size:26px}
   </section>
 
   <section class="slide" aria-label="완료 기준과 결과물">
-    <div class="brand">NETTLICA <small>PROPOSAL</small></div><div class="section">11 · 완료 기준</div>
+    <div class="brand"><img src="assets/wishket.png" alt="wishket" class="brand-logo"></div><div class="section">11 · 완료 기준</div>
     <span class="eyebrow reveal">실제 샘플로 확인할 납품 기준</span><h2 class="title reveal" style="--d:90ms">“자동화됐다”를<br><span class="accent">결과로 검수합니다</span></h2>
     <div class="criteria">
       <div class="criterion reveal"><span class="n">01</span><div><h3>파일 변환</h3><p>합의한 은행 샘플의 행수·입출금 합계가 원본과 일치</p></div></div>
@@ -216,7 +224,7 @@ body.presenter-mode #speaker-panel .speaker-timer{font-size:26px}
   </section>
 
   <section class="slide" aria-label="미팅에서 확인할 질문">
-    <div class="brand">NETTLICA <small>PROPOSAL</small></div><div class="section">12 · 확인 질문</div>
+    <div class="brand"><img src="assets/wishket.png" alt="wishket" class="brand-logo"></div><div class="section">12 · 확인 질문</div>
     <span class="eyebrow reveal">오늘 함께 정할 사항</span><h2 class="title reveal" style="--d:90ms">실제 한 건을 기준으로<br><span class="accent">범위를 확정하겠습니다</span></h2>
     <div class="ask-list">
       <div class="ask reveal">은행 양식과 개인정보 항목은 무엇이며, 샘플을 받을 수 있나요?</div>
@@ -231,10 +239,10 @@ body.presenter-mode #speaker-panel .speaker-timer{font-size:26px}
 
   <div id="progress"><div id="progress-fill"></div></div>
   <div id="motion-state">→ / SPACE · 다음 대사·모션　PgDn · 다음 장　P · 발표자 창　N · 메모　? · 도움말</div>
-  <div id="nav"><span class="hint" id="nav-label">1 / 13</span><button id="presenter-launch" class="notes-launch" aria-label="발표자 창 열기">대사 P</button><button id="prev" aria-label="이전 대사와 모션">‹</button><button id="next" aria-label="다음 대사와 모션">›</button></div>
+  <div id="nav"><span class="hint" id="nav-label">1 / 13</span><button id="presenter-launch" class="notes-launch" aria-label="발표자 창 열기">대사 P</button><button id="fullscreen-btn" class="notes-launch" aria-label="전체 화면 전환">전체화면 F</button><button id="prev" aria-label="이전 대사와 모션">‹</button><button id="next" aria-label="다음 대사와 모션">›</button></div>
   <div id="help" role="dialog" aria-modal="true" aria-label="발표 조작 도움말"><div class="help-box"><h2>대사에 맞춰 진행</h2><p><b>→ / Space / 클릭</b>다음 대사·모션</p><p><b>← / Backspace</b>이전 대사·모션</p><p><b>PageDown / PageUp</b>다음 / 이전 슬라이드</p><p><b>P / N</b>발표자 별도 창 / 화면 메모</p><p><b>R</b>현재 슬라이드 처음</p><p><b>Home / End</b>첫 장 / 마지막 장</p><p><b>F / M</b>전체 화면 / 모션 일시정지</p><p><b>?</b>도움말 열기·닫기</p><button id="close-help">닫기</button></div></div>
   <section class="slide" aria-label="감사합니다">
-    <div class="brand">NETTLICA <small>PROPOSAL</small></div><div class="section">13 · 마무리</div>
+    <div class="brand"><img src="assets/wishket.png" alt="wishket" class="brand-logo"></div><div class="section">13 · 마무리</div>
     <span class="eyebrow reveal">마무리</span><h2 class="title reveal" style="--d:90ms">감사합니다<span class="accent">.</span></h2>
     <p class="subtitle reveal" style="--d:220ms">오늘 정한 자료와 일정을 바탕으로<br>범위 확정과 연동 문의를 진행하겠습니다.</p>
     <div class="thanks-note reveal">다음 단계 — <strong>은행 양식 샘플 · 입력 화면 · 권한 확인</strong> 자료 수령 후 범위를 확정하고, 희망이음 운영기관에 연동 방식을 문의합니다.</div>
@@ -253,6 +261,12 @@ body.presenter-mode #speaker-panel .speaker-timer{font-size:26px}
  <p class="speaker-help">지금 보이는 대사를 말한 뒤 → 또는 Space를 누르면 다음 모션과 대사가 함께 나타납니다. PageDown / PageUp은 장 단위 이동, R은 이 장 처음입니다. 자동 음성 인식은 사용하지 않습니다.</p>
 </aside>
 <!-- SPEAKER PANEL END -->
+
+
+
+
+
+
 
 
 
@@ -387,6 +401,7 @@ function toggleMotion(){document.body.classList.toggle('pause-motion');}
 document.getElementById('next').addEventListener('click',()=>dispatch('next'));
 document.getElementById('prev').addEventListener('click',()=>dispatch('prev'));
 document.getElementById('presenter-launch').addEventListener('click',openPresenter);
+document.getElementById('fullscreen-btn').addEventListener('click',toggleFullscreen);
 document.getElementById('notes-next').addEventListener('click',()=>dispatch('next'));
 document.getElementById('notes-prev').addEventListener('click',()=>dispatch('prev'));
 document.getElementById('notes-restart').addEventListener('click',()=>dispatch('restart'));
