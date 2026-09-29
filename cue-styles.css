@@ -31,3 +31,5 @@ body.presenter-mode{overflow:auto}body.presenter-mode #deck{display:none}body.pr
 #speaker-panel .speaker-timer{font-variant-numeric:tabular-nums;font-size:20px;font-weight:700;color:#d5ed82;min-width:88px;text-align:center;letter-spacing:.5px}
 #speaker-panel .speaker-timer.paused{color:#a3bdc3}
 body.presenter-mode #speaker-panel .speaker-timer{font-size:26px}
+.thanks-note{margin-top:60px;padding:22px 28px;border-left:3px solid var(--cyan);background:rgba(105,236,215,.06);font-size:23px;line-height:1.6;color:#c9dddf;letter-spacing:-.02em}
+.thanks-note strong{color:var(--cyan)}
