@@ -81,6 +81,8 @@ function sendState(){if(presenterWindow&&!presenterWindow.closed)presenterWindow
 function render(){
  slides.forEach((slide,i)=>{
   const active=i===current;slide.classList.toggle('active',active);slide.setAttribute('aria-hidden',String(!active));
+  slide.querySelectorAll('[data-example-cue]').forEach(el=>{el.hidden=!active||(el.dataset.exampleCue==='intro'?step>=2:Number(el.dataset.exampleCue)!==step);});
+  slide.querySelectorAll('[data-example-step]').forEach(el=>el.classList.toggle('demo-current',active&&Number(el.dataset.exampleStep)===step));
   cueTargets[i].forEach(el=>{
    const visible=active&&Number(el.dataset.cue)<=step,wasVisible=el.classList.contains('cue-visible');
    el.classList.toggle('cue-visible',visible);el.setAttribute('aria-hidden',String(!visible));
