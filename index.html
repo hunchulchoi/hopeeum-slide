@@ -57,6 +57,10 @@ body.pause-motion .slide [data-cue]{transition:none!important}
 #speaker-panel details p{font-size:17px}#speaker-panel summary{cursor:pointer;color:#d5ed82}
 body.presenter-mode{overflow:auto}body.presenter-mode #deck{display:none}body.presenter-mode #speaker-panel{position:relative;inset:auto;width:min(920px,calc(100% - 40px));margin:20px auto;min-height:calc(100vh - 40px);box-shadow:none}body.presenter-mode #speaker-panel p{font-size:26px}body.presenter-mode #speaker-panel .speaker-meta,body.presenter-mode #speaker-panel .speaker-next,body.presenter-mode #speaker-panel .speaker-help{font-size:17px}body.presenter-mode #speaker-panel details p{font-size:20px}body.presenter-mode #close-notes,body.presenter-mode #popout-notes{display:none}
 @media(prefers-reduced-motion:reduce){.slide [data-cue],.flow::before,.flow::after,.active .timeline::after{transition:none!important}}
+#speaker-panel .speaker-timer-wrap{display:flex;gap:8px;align-items:center;margin-left:auto}
+#speaker-panel .speaker-timer{font-variant-numeric:tabular-nums;font-size:20px;font-weight:700;color:#d5ed82;min-width:88px;text-align:center;letter-spacing:.5px}
+#speaker-panel .speaker-timer.paused{color:#a3bdc3}
+body.presenter-mode #speaker-panel .speaker-timer{font-size:26px}
 </style>
 </head>
 <body>
@@ -230,7 +234,7 @@ body.presenter-mode{overflow:auto}body.presenter-mode #deck{display:none}body.pr
 </main>
 <!-- SPEAKER PANEL START -->
 <aside id="speaker-panel" aria-label="발표자 대사" hidden>
- <div class="speaker-top"><span id="speaker-status">발표자 메모 · 화면 공유 중에는 P로 별도 창을 여세요.</span><button id="close-notes" aria-label="메모 닫기">닫기</button></div>
+ <div class="speaker-top"><span id="speaker-status">발표자 메모 · 화면 공유 중에는 P로 별도 창을 여세요.</span><span class="speaker-timer-wrap"><button id="speaker-timer" class="speaker-timer" title="경과 시간 · 클릭: 일시정지/재개 · 더블클릭: 초기화">00:00</button><button id="close-notes" aria-label="메모 닫기">닫기</button></div>
  <select id="slide-picker" aria-label="슬라이드 선택"></select>
  <h2 id="speaker-title"></h2><div class="speaker-meta" id="speaker-meta"></div>
  <h3 id="cue-label"></h3><p id="cue-speech" aria-live="polite"></p>
@@ -240,6 +244,10 @@ body.presenter-mode{overflow:auto}body.presenter-mode #deck{display:none}body.pr
  <p class="speaker-help">지금 보이는 대사를 말한 뒤 → 또는 Space를 누르면 다음 모션과 대사가 함께 나타납니다. PageDown / PageUp은 장 단위 이동, R은 이 장 처음입니다. 자동 음성 인식은 사용하지 않습니다.</p>
 </aside>
 <!-- SPEAKER PANEL END -->
+
+
+
+
 
 
 
@@ -287,6 +295,23 @@ function animateCounters(el){
   requestAnimationFrame(frame);
  });
 }
+const timerEl=document.getElementById('speaker-timer');
+let timerStart=null,timerElapsed=0,timerRunning=false;
+function timerTick(){
+ if(!timerRunning)return;
+ timerElapsed=Date.now()-timerStart;
+ const total=Math.floor(timerElapsed/1000),h=Math.floor(total/3600),m=String(Math.floor(total%3600/60)).padStart(2,'0'),sec=String(total%60).padStart(2,'0');
+ timerEl.textContent=(h?h+':':'')+m+':'+sec;
+}
+function timerSetRunning(on){
+ if(on&&!timerRunning){timerRunning=true;timerStart=Date.now()-timerElapsed;}
+ else if(!on&&timerRunning){timerRunning=false;timerElapsed=Date.now()-timerStart;}
+ timerEl.classList.toggle('paused',!timerRunning);
+}
+function timerAutoStart(){if(!timerRunning&&!timerElapsed)timerSetRunning(true);}
+setInterval(timerTick,500);
+timerEl.addEventListener('click',()=>timerSetRunning(!timerRunning));
+timerEl.addEventListener('dblclick',()=>{timerRunning=false;timerElapsed=0;timerSetRunning(true);});
 function updateNotes(){
  const data=narration[current],cue=data.cues[step];
  document.getElementById('speaker-title').textContent=`${current+1}. ${data.title}`;
@@ -335,6 +360,7 @@ function runAction(action,value){
  else if(action==='jump'&&Number.isInteger(value))setPosition(value);
 }
 function dispatch(action,value){
+ if(['next','next-slide'].includes(action))timerAutoStart();
  if(isPresenter&&window.opener&&!window.opener.closed){window.opener.postMessage({type:'hope-slides-action',action,value},'*');}
  else runAction(action,value);
 }
